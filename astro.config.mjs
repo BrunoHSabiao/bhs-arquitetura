@@ -3,11 +3,11 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// GitHub Pages: o site fica em https://brunnindogral.github.io/bhs-arquitetura/
+// GitHub Pages: o site fica em https://brunohsabiao.github.io/bhs-arquitetura/
 // Para usar domínio próprio (ex.: bhsarquitetura.com.br), veja o README:
 //   site: 'https://bhsarquitetura.com.br' e base: '/'
 export default defineConfig({
-  site: 'https://brunnindogral.github.io',
+  site: 'https://brunohsabiao.github.io',
   base: '/bhs-arquitetura',
   trailingSlash: 'always',
   vite: { plugins: [tailwindcss()] },

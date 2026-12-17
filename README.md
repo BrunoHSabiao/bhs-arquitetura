@@ -1,7 +1,7 @@
 # BHS Arquitetura e Urbanismo — site
 
 Site estático (Astro + Tailwind) publicado de graça no GitHub Pages:
-**https://brunnindogral.github.io/bhs-arquitetura/**
+**https://brunohsabiao.github.io/bhs-arquitetura/**
 
 Tudo o que aparece no site está em arquivos dentro de `src/content/` — um arquivo por projeto, verbete, imagem, documento, tutorial, evento ou artigo. Não há banco de dados nem painel: você edita os arquivos e o site se atualiza sozinho.
 
@@ -34,11 +34,12 @@ Os outros conteúdos seguem a mesma lógica:
 
 | O quê | Pasta | Modelo para copiar |
 |---|---|---|
-| Verbete do Atlas | `src/content/atlas/` | `partenon.md` |
+| Verbete de Estilos (movimento, elemento, conceito) | `src/content/atlas/` (a pasta mantém o nome antigo) | `gotico.md` — use `categoria: estilos` e `era` para entrar em “Todos os movimentos” |
 | Imagem da Biblioteca | `src/content/biblioteca/` | `arcos-do-coliseu.json` |
-| Documento do Acervo | `src/content/acervo/` | `vignola-regola.md` |
+| Obra digitalizada do Acervo | `src/content/acervo/` | `vignola-regola.md` |
+| Documento público do Acervo (lei, norma, mapa, link) | `src/content/documentos.json` | um item com `grupo`, `titulo`, `fonte`, `url`; arquivos para baixar (ex.: DXF) vão em `public/acervo/` com `tipo: download` |
 | Tutorial | `src/content/tutoriais/` | `ordens-classicas.md` |
-| Evento / curso | `src/content/eventos/` | `curso-ordens-classicas.json` (datas com `-03:00`, fuso de Brasília) |
+| Assunto da página Aprender | `src/content/assuntos/` | `iluminacao.md` (com `topicos`, `referencias` e `estilos`) |
 | Artigo do Jornal | `src/content/jornal/` | `por-que-desenhar-colunas.md` |
 | Edição temática | `src/content/edicoes/` | `01-ordens.json` |
 
@@ -81,13 +82,17 @@ Quando tiver o domínio:
    base: '/',
    ```
 3. No registro do domínio (Registro.br), crie os registros DNS apontando para o GitHub Pages
-   (A: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; e CNAME `www` → `brunnindogral.github.io`).
+   (A: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; e CNAME `www` → `brunohsabiao.github.io`).
 4. No GitHub: **Settings → Pages → Custom domain** → `bhsarquitetura.com.br` e marque **Enforce HTTPS**.
 
 Como todos os links do site passam pela função `url()` (`src/lib/util.ts`), nada mais precisa mudar.
 
 ## Créditos das imagens
 
-Fotografias de [Unsplash](https://unsplash.com) (licença Unsplash), usadas como exemplo; o código da foto
-aparece em cada legenda. Desenhos em linha: BHS Arquitetura. Mapas: © colaboradores do OpenStreetMap.
-Fontes EB Garamond e Inter (SIL Open Font License), auto-hospedadas via Fontsource.
+- **Estilos:** fotos do Wikimedia Commons; autor e licença aparecem na legenda de cada verbete.
+- **Projetos [EXEMPLO]:** imagens ilustrativas de arquitetura tradicional (Wikimedia Commons), usadas só como
+  referência de linguagem; cada página avisa que **não são obras da BHS**. Troque pelas fotos reais dos seus projetos.
+- **Mirassol:** fotos reais do Wikimedia Commons (licenças livres).
+- **Mapas DXF e mapas do site:** © colaboradores do OpenStreetMap (ODbL).
+- **Normas ABNT e obras de Niemeyer** têm direitos autorais: o Acervo só aponta para as fontes oficiais.
+- Desenhos em linha: BHS Arquitetura. Fontes EB Garamond e Inter (SIL Open Font License), auto-hospedadas via Fontsource.
