@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Ponte e cúpula ao entardecer [EXEMPLO]",
-    "en": "Bridge and dome at dusk [EXEMPLO]"
+    "en": "Bridge and dome at dusk [EXEMPLO]",
+    "es": "Puente y cúpula al atardecer [EXEMPLO]",
+    "it": "Ponte e cupola al tramonto [EXEMPLO]",
+    "fr": "Pont et coupole au crépuscule [EXEMPLO]",
+    "el": "Γέφυρα και τρούλος στο σούρουπο [EXEMPLO]"
   },
   "imagem": "sant-angelo",
   "elemento": {
     "pt": "Arco",
-    "en": "Arch"
+    "en": "Arch",
+    "es": "Arco",
+    "it": "Arco",
+    "fr": "Arc",
+    "el": "Τόξο"
   },
   "material": {
     "pt": "Pedra",
-    "en": "Stone"
+    "en": "Stone",
+    "es": "Piedra",
+    "it": "Pietra",
+    "fr": "Pierre",
+    "el": "Πέτρα"
   },
   "periodo": {
     "pt": "Antiguidade",
-    "en": "Antiquity"
+    "en": "Antiquity",
+    "es": "Antigüedad",
+    "it": "Antichità",
+    "fr": "Antiquité",
+    "el": "Αρχαιότητα"
   },
   "estilo": {
     "pt": "Romano",
-    "en": "Roman"
+    "en": "Roman",
+    "es": "Romano",
+    "it": "Romano",
+    "fr": "Romain",
+    "el": "Ρωμαϊκό"
   },
   "tecnica": {
     "pt": "Cantaria",
-    "en": "Ashlar masonry"
+    "en": "Ashlar masonry",
+    "es": "Cantería",
+    "it": "Muratura in conci",
+    "fr": "Pierre de taille",
+    "el": "Λαξευτή λιθοδομή"
   },
   "local": "Roma",
   "ano": "134 d.C.",

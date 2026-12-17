@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Ponte de Rialto [EXEMPLO]",
-    "en": "Rialto Bridge [EXEMPLO]"
+    "en": "Rialto Bridge [EXEMPLO]",
+    "es": "Puente de Rialto [EXEMPLO]",
+    "it": "Ponte di Rialto [EXEMPLO]",
+    "fr": "Pont du Rialto [EXEMPLO]",
+    "el": "Γέφυρα του Ριάλτο [EXEMPLO]"
   },
   "imagem": "rialto",
   "elemento": {
     "pt": "Arco",
-    "en": "Arch"
+    "en": "Arch",
+    "es": "Arco",
+    "it": "Arco",
+    "fr": "Arc",
+    "el": "Τόξο"
   },
   "material": {
     "pt": "Pedra da Ístria",
-    "en": "Istrian stone"
+    "en": "Istrian stone",
+    "es": "Piedra de Istria",
+    "it": "Pietra d’Istria",
+    "fr": "Pierre d’Istrie",
+    "el": "Πέτρα της Ίστριας"
   },
   "periodo": {
     "pt": "Renascimento",
-    "en": "Renaissance"
+    "en": "Renaissance",
+    "es": "Renacimiento",
+    "it": "Rinascimento",
+    "fr": "Renaissance",
+    "el": "Αναγέννηση"
   },
   "estilo": {
     "pt": "Renascentista",
-    "en": "Renaissance"
+    "en": "Renaissance",
+    "es": "Renacimiento",
+    "it": "Rinascimento",
+    "fr": "Renaissance",
+    "el": "Αναγέννηση"
   },
   "tecnica": {
     "pt": "Cantaria",
-    "en": "Ashlar masonry"
+    "en": "Ashlar masonry",
+    "es": "Cantería",
+    "it": "Muratura in conci",
+    "fr": "Pierre de taille",
+    "el": "Λαξευτή λιθοδομή"
   },
   "local": "Veneza",
   "ano": "1588–1591",

@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Colunata e cúpula de São Pedro [EXEMPLO]",
-    "en": "Colonnade and dome of St Peter’s [EXEMPLO]"
+    "en": "Colonnade and dome of St Peter’s [EXEMPLO]",
+    "es": "Columnata y cúpula de San Pedro [EXEMPLO]",
+    "it": "Colonnato e cupola di San Pietro [EXEMPLO]",
+    "fr": "Colonnade et coupole de Saint-Pierre [EXEMPLO]",
+    "el": "Κιονοστοιχία και τρούλος του Αγίου Πέτρου [EXEMPLO]"
   },
   "imagem": "sao-pedro",
   "elemento": {
     "pt": "Coluna",
-    "en": "Column"
+    "en": "Column",
+    "es": "Columna",
+    "it": "Colonna",
+    "fr": "Colonne",
+    "el": "Κίονας"
   },
   "material": {
     "pt": "Travertino",
-    "en": "Travertine"
+    "en": "Travertine",
+    "es": "Travertino",
+    "it": "Travertino",
+    "fr": "Travertin",
+    "el": "Τραβερτίνης"
   },
   "periodo": {
     "pt": "Moderno (séc. XVII)",
-    "en": "Early modern (17th c.)"
+    "en": "Early modern (17th c.)",
+    "es": "Edad Moderna (s. XVII)",
+    "it": "Età moderna (XVII sec.)",
+    "fr": "Époque moderne (XVIIe s.)",
+    "el": "Νεότεροι χρόνοι (17ος αι.)"
   },
   "estilo": {
     "pt": "Barroco",
-    "en": "Baroque"
+    "en": "Baroque",
+    "es": "Barroco",
+    "it": "Barocco",
+    "fr": "Baroque",
+    "el": "Μπαρόκ"
   },
   "tecnica": {
     "pt": "Cantaria",
-    "en": "Ashlar masonry"
+    "en": "Ashlar masonry",
+    "es": "Cantería",
+    "it": "Muratura in conci",
+    "fr": "Pierre de taille",
+    "el": "Λαξευτή λιθοδομή"
   },
   "local": "Vaticano",
   "ano": "1656–1667",

@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Colunata dórica [EXEMPLO]",
-    "en": "Doric colonnade [EXEMPLO]"
+    "en": "Doric colonnade [EXEMPLO]",
+    "es": "Columnata dórica [EXEMPLO]",
+    "it": "Colonnato dorico [EXEMPLO]",
+    "fr": "Colonnade dorique [EXEMPLO]",
+    "el": "Δωρική κιονοστοιχία [EXEMPLO]"
   },
   "imagem": "partenon",
   "elemento": {
     "pt": "Coluna",
-    "en": "Column"
+    "en": "Column",
+    "es": "Columna",
+    "it": "Colonna",
+    "fr": "Colonne",
+    "el": "Κίονας"
   },
   "material": {
     "pt": "Mármore",
-    "en": "Marble"
+    "en": "Marble",
+    "es": "Mármol",
+    "it": "Marmo",
+    "fr": "Marbre",
+    "el": "Μάρμαρο"
   },
   "periodo": {
     "pt": "Antiguidade",
-    "en": "Antiquity"
+    "en": "Antiquity",
+    "es": "Antigüedad",
+    "it": "Antichità",
+    "fr": "Antiquité",
+    "el": "Αρχαιότητα"
   },
   "estilo": {
     "pt": "Grego",
-    "en": "Greek"
+    "en": "Greek",
+    "es": "Griego",
+    "it": "Greco",
+    "fr": "Grec",
+    "el": "Ελληνικό"
   },
   "tecnica": {
     "pt": "Cantaria",
-    "en": "Ashlar masonry"
+    "en": "Ashlar masonry",
+    "es": "Cantería",
+    "it": "Muratura in conci",
+    "fr": "Pierre de taille",
+    "el": "Λαξευτή λιθοδομή"
   },
   "local": "Atenas",
   "ano": "447–432 a.C.",

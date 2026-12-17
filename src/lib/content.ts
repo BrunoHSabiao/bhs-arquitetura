@@ -12,8 +12,8 @@ export async function verbetes() {
 export async function artigos() {
   return (await getCollection('jornal')).sort((a, b) => +b.data.data - +a.data.data);
 }
-export async function eventos() {
-  return (await getCollection('eventos')).sort((a, b) => +a.data.inicio - +b.data.inicio);
+export async function assuntos() {
+  return (await getCollection('assuntos')).sort((a, b) => a.data.ordem - b.data.ordem);
 }
 
 // "Citado por": quem aponta para este verbete (verbetes, projetos, artigos)
@@ -34,3 +34,11 @@ export function dayIndex(n: number, d = new Date()) {
 
 export type Projeto = CollectionEntry<'projetos'>;
 export type Verbete = CollectionEntry<'atlas'>;
+
+// Eras para a linha do tempo dos movimentos
+export const ERAS = ['antiguidade', 'medieval', 'moderna', 'xix', 'xx', 'contemporanea', 'atemporal'] as const;
+export function eraDe(v: Verbete) {
+  if (v.data.era) return v.data.era;
+  const y = v.data.periodo.inicio;
+  return y < 476 ? 'antiguidade' : y < 1400 ? 'medieval' : y < 1750 ? 'moderna' : y < 1890 ? 'xix' : y < 1980 ? 'xx' : 'contemporanea';
+}

@@ -2,21 +2,40 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Drawing from '../../../components/Drawing.astro';
-import EventItem from '../../../components/EventItem.astro';
 import { LANGS, useT, type Lang } from '../../../i18n/ui';
-import { eventos } from '../../../lib/content';
-import { localize, lurl } from '../../../lib/util';
+import { assuntos } from '../../../lib/content';
+import { localize, lurl, tx } from '../../../lib/util';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
+const subs = await assuntos();
 const tuts = (await getCollection('tutoriais')).sort((a, b) => a.data.ordem - b.data.ordem);
-const evs = await eventos();
 ---
 <Layout lang={lang} title={t('nav.learn')}>
   <div class="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
     <h1 class="font-serif text-5xl md:text-7xl">{t('nav.learn')}</h1>
     <p class="mt-6 max-w-3xl font-serif text-2xl leading-snug text-muted">{t('l.intro')}</p>
-    <section class="mt-16" aria-labelledby="tut">
+
+    <!-- Assuntos: um cartão por tema, com os subtemas -->
+    <section class="mt-16" aria-labelledby="sub">
+      <h2 id="sub" class="mb-8 border-t border-line pt-5 font-serif text-3xl">{t('l.subjects')}</h2>
+      <ul class="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {subs.map((s) => { const d = localize(s.data, lang); return (
+          <li>
+            <a href={lurl(lang, `/aprender/assuntos/${s.id}/`)} class="group block">
+              <p class="eyebrow">{String(s.data.ordem).padStart(2, '0')}</p>
+              <h3 class="mt-1 font-serif text-2xl group-hover:text-accent">{d.titulo}</h3>
+              <p class="mt-1 text-sm text-muted">{d.resumo}</p>
+            </a>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {s.data.topicos.map((k) => <li class="border border-line px-2 py-0.5 text-xs">{tx(k, lang)}</li>)}
+            </ul>
+          </li>
+        ); })}
+      </ul>
+    </section>
+
+    <section class="mt-24" aria-labelledby="tut">
       <h2 id="tut" class="mb-8 border-t border-line pt-5 font-serif text-3xl">{t('l.tutorials')}</h2>
       <div class="grid gap-10 md:grid-cols-3">
         {tuts.map((x) => { const d = localize(x.data, lang); return (
@@ -28,11 +47,6 @@ const evs = await eventos();
           </a>
         ); })}
       </div>
-    </section>
-    <section class="mt-24" aria-labelledby="cal">
-      <h2 id="cal" class="mb-2 border-t border-line pt-5 font-serif text-3xl">{t('l.calendar')}</h2>
-      <p class="mb-6 text-sm text-muted">{t('l.tz')}</p>
-      <ul>{evs.map((e) => <EventItem e={e} lang={lang} full />)}</ul>
     </section>
   </div>
 </Layout>

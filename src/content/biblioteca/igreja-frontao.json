@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Frontão e torre de igreja [EXEMPLO]",
-    "en": "Church pediment and tower [EXEMPLO]"
+    "en": "Church pediment and tower [EXEMPLO]",
+    "es": "Frontón y torre de iglesia [EXEMPLO]",
+    "it": "Frontone e torre di chiesa [EXEMPLO]",
+    "fr": "Fronton et tour d’église [EXEMPLO]",
+    "el": "Αέτωμα και πύργος εκκλησίας [EXEMPLO]"
   },
   "imagem": "igreja",
   "elemento": {
     "pt": "Frontão",
-    "en": "Pediment"
+    "en": "Pediment",
+    "es": "Frontón",
+    "it": "Frontone",
+    "fr": "Fronton",
+    "el": "Αέτωμα"
   },
   "material": {
     "pt": "Madeira",
-    "en": "Timber"
+    "en": "Timber",
+    "es": "Madera",
+    "it": "Legno",
+    "fr": "Bois",
+    "el": "Ξύλο"
   },
   "periodo": {
     "pt": "Séc. XIX",
-    "en": "19th century"
+    "en": "19th century",
+    "es": "Siglo XIX",
+    "it": "XIX secolo",
+    "fr": "XIXe siècle",
+    "el": "19ος αιώνας"
   },
   "estilo": {
     "pt": "Neogótico",
-    "en": "Gothic Revival"
+    "en": "Gothic Revival",
+    "es": "Neogótico",
+    "it": "Neogotico",
+    "fr": "Néogothique",
+    "el": "Νεογοτθικό"
   },
   "tecnica": {
     "pt": "Carpintaria",
-    "en": "Carpentry"
+    "en": "Carpentry",
+    "es": "Carpintería",
+    "it": "Carpenteria",
+    "fr": "Charpenterie",
+    "el": "Ξυλουργική"
   },
   "local": "—",
   "ano": "s.d.",

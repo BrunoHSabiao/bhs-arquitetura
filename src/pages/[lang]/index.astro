@@ -1,16 +1,15 @@
 ---
-// HOME — ordem: hero, projetos recentes, verbete do dia + contadores, eventos,
+// HOME — ordem: hero, projetos recentes, verbete do dia + contadores, assuntos,
 // acervo, jornal, missão (newsletter e rodapé vêm do Layout).
 import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import EventItem from '../../components/EventItem.astro';
 import Pillars from '../../components/Pillars.astro';
 import Drawing from '../../components/Drawing.astro';
 import { LANGS, useT, type Lang } from '../../i18n/ui';
-import { projetos, verbetes, artigos, eventos, dayIndex } from '../../lib/content';
+import { projetos, verbetes, artigos, assuntos, dayIndex } from '../../lib/content';
 import { img, localize, lurl, fmtNum, tx, fmtDate, fmtYear } from '../../lib/util';
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
@@ -23,7 +22,7 @@ const heroD = localize(hero.data, lang);
 const recent = ps.filter((p) => p.id !== hero.id).slice(0, 3);
 const vs = await verbetes();
 const today = dayIndex(vs.length);
-const evs = (await eventos()).slice(0, 3);
+const subs = (await assuntos()).slice(0, 6);
 const docs = (await getCollection('acervo')).slice(0, 3);
 const arts = (await artigos()).slice(0, 3);
 const bib = await getCollection('biblioteca');
@@ -59,7 +58,7 @@ const counters = [
     <!-- 3. Verbete do dia + contadores -->
     <section class="grid gap-16 lg:grid-cols-[1.2fr_1fr]" aria-labelledby="h-day">
       <div>
-        <SectionHead id="h-day" title={t('home.entryOfDay')} href={lurl(lang, '/atlas/')} more={t('nav.atlas')} />
+        <SectionHead id="h-day" title={t('home.entryOfDay')} href={lurl(lang, '/estilos/')} more={t('nav.atlas')} />
         {vs.map((v, i) => {
           const d = localize(v.data, lang);
           return (
@@ -71,8 +70,8 @@ const counters = [
               </div>
               <div>
                 <p class="eyebrow">{t(`cat.${v.data.categoria}` as any)} · {fmtYear(v.data.periodo.inicio, lang)}</p>
-                <h3 class="mt-2 font-serif text-4xl"><a class="hover:text-accent" href={lurl(lang, `/atlas/${v.id}/`)}>{d.titulo}</a></h3>
-                {v.data.original && <p class="mt-1 font-serif italic text-muted">{v.data.original.termo}</p>}
+                <h3 class="mt-2 font-serif text-4xl"><a class="hover:text-accent" href={lurl(lang, `/estilos/${v.id}/`)}>{d.titulo}</a></h3>
+                {v.data.original?.significado && <p class="mt-1 font-serif italic text-muted">{tx(v.data.original.significado, lang)}</p>}
                 <p class="mt-4 font-serif text-lg leading-relaxed">{d.resumo}</p>
               </div>
             </article>
@@ -89,10 +88,19 @@ const counters = [
       </div>
     </section>
 
-    <!-- 4. Próximos cursos e eventos -->
+    <!-- 4. Assuntos para estudar -->
     <section aria-labelledby="h-ev">
-      <SectionHead id="h-ev" title={t('home.upcoming')} href={lurl(lang, '/aprender/')} more={t('l.calendar')} />
-      <ul class="grid gap-x-10 md:grid-cols-3">{evs.map((e) => <EventItem e={e} lang={lang} />)}</ul>
+      <SectionHead id="h-ev" title={t('home.upcoming')} href={lurl(lang, '/aprender/')} more={t('l.allSubjects')} />
+      <ul class="grid gap-x-10 gap-y-6 md:grid-cols-3">
+        {subs.map((s) => { const d = localize(s.data, lang); return (
+          <li class="border-t border-line pt-4">
+            <a class="group block" href={lurl(lang, `/aprender/assuntos/${s.id}/`)}>
+              <h3 class="font-serif text-2xl group-hover:text-accent">{d.titulo}</h3>
+              <p class="mt-1 text-sm text-muted">{d.resumo}</p>
+            </a>
+          </li>
+        ); })}
+      </ul>
     </section>
 
     <!-- 5. Do acervo -->

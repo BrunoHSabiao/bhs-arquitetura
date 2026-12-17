@@ -13,7 +13,7 @@ const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const d = localize(x.data, lang);
 const { Content } = await render(x);
-const stepsTranslated = lang === 'pt-br' || lang === 'en';
+const stepsTranslated = x.data.passos.every((p) => typeof p.texto === 'string' || !!(p.texto as any)[lang === 'pt-br' ? 'pt' : lang]);
 const ld = { '@context': 'https://schema.org', '@type': 'HowTo', name: d.titulo, description: d.resumo,
   step: x.data.passos.map((p, i) => ({ '@type': 'HowToStep', position: i + 1, name: tx(p.titulo, lang), text: tx(p.texto, lang) })) };
 ---

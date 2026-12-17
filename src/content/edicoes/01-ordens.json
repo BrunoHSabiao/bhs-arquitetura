@@ -1,1 +1,21 @@
-{ "numero": 1, "titulo": { "pt": "As ordens hoje [EXEMPLO]", "en": "The orders today [EXEMPLO]" }, "descricao": { "pt": "Por que ainda desenhar colunas no século XXI.", "en": "Why still draw columns in the twenty-first century." }, "capa": "partenon", "data": "2026-09-01" }
+{
+  "numero": 1,
+  "titulo": {
+    "pt": "As ordens hoje [EXEMPLO]",
+    "en": "The orders today [EXEMPLO]",
+    "es": "Los órdenes hoy [EXEMPLO]",
+    "it": "Gli ordini oggi [EXEMPLO]",
+    "fr": "Les ordres aujourd’hui [EXEMPLO]",
+    "el": "Οι ρυθμοί σήμερα [EXEMPLO]"
+  },
+  "descricao": {
+    "pt": "Por que ainda desenhar colunas no século XXI.",
+    "en": "Why still draw columns in the twenty-first century.",
+    "es": "Por qué seguir dibujando columnas en el siglo XXI.",
+    "it": "Perché disegnare ancora colonne nel XXI secolo.",
+    "fr": "Pourquoi dessiner encore des colonnes au XXIe siècle.",
+    "el": "Γιατί σχεδιάζουμε ακόμη κίονες τον 21ο αιώνα."
+  },
+  "capa": "partenon",
+  "data": "2026-09-01"
+}

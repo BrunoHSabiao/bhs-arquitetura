@@ -4,7 +4,7 @@ import { Picture } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
 import Drawing from '../../../components/Drawing.astro';
 import { LANGS, useT, type Lang } from '../../../i18n/ui';
-import { img, localize, lurl, tx } from '../../../lib/util';
+import { img, localize, lurl, tx, url } from '../../../lib/util';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
@@ -16,6 +16,8 @@ const F = {
   decada: uniq(docs.map((d) => `${Math.floor(d.data.ano / 10) * 10}`)),
   idioma: uniq(docs.map((d) => tx(d.data.idioma, lang))),
 };
+const pub = await getCollection('documentos');
+const GRUPOS = ['mapas', 'leis', 'municipal', 'normas', 'patrimonio', 'projetos', 'tratados'] as const;
 const labels = { editor: t('ac.publisher'), cidade: t('ac.city'), decada: t('ac.decade'), idioma: t('ac.language') };
 ---
 <Layout lang={lang} title={t('nav.archive')}>
@@ -23,7 +25,39 @@ const labels = { editor: t('ac.publisher'), cidade: t('ac.city'), decada: t('ac.
     <h1 class="font-serif text-5xl md:text-7xl">{t('nav.archive')}</h1>
     <p class="mt-6 max-w-3xl font-serif text-2xl leading-snug text-muted">{t('ac.intro')}</p>
 
-    <h2 class="mt-16 border-t border-line pt-5 font-serif text-3xl">{t('ac.catalogue')}</h2>
+    <!-- Documentos públicos: leis, normas, mapas CAD, acervos e tratados -->
+    <section class="mt-16" aria-labelledby="docs">
+      <h2 id="docs" class="border-t border-line pt-5 font-serif text-3xl">{t('ac.docs')}</h2>
+      <p class="mt-3 max-w-3xl text-muted">{t('ac.docsIntro')}</p>
+      <nav class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {GRUPOS.map((g) => <a class="underline-offset-4 hover:text-accent hover:underline" href={`#g-${g}`}>{t(`ac.g.${g}` as any)}</a>)}
+      </nav>
+      {GRUPOS.map((g) => (
+        <section class="mt-12" aria-labelledby={`g-${g}`}>
+          <h3 id={`g-${g}`} class="eyebrow mb-3 scroll-mt-24">{t(`ac.g.${g}` as any)}</h3>
+          <ul class="divide-y divide-line border-y border-line">
+            {pub.filter((x) => x.data.grupo === g).map((x) => {
+              const dl = x.data.tipo === 'download';
+              const href = dl ? url(`/${x.data.url}`) : x.data.url;
+              return (
+                <li class="grid gap-2 py-4 md:grid-cols-[1fr_auto] md:items-center md:gap-8">
+                  <div>
+                    <p class="font-serif text-xl">{tx(x.data.titulo, lang)}{x.data.formato && <span class="ml-2 border border-accent px-1.5 py-0.5 align-middle font-sans text-[0.65rem] font-semibold tracking-wider text-accent">{x.data.formato}</span>}</p>
+                    <p class="text-sm text-muted">{x.data.fonte}{x.data.ano ? ` · ${x.data.ano}` : ''}</p>
+                    {x.data.nota && <p class="mt-1 max-w-3xl text-sm">{tx(x.data.nota, lang)}</p>}
+                  </div>
+                  <a href={href} class="whitespace-nowrap text-sm font-semibold text-accent hover:underline" {...(dl ? { download: '' } : { target: '_blank', rel: 'noopener' })}>
+                    {dl ? `${t('ac.download')} ↓` : `${t('ac.open')} ↗`}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </section>
+
+    <h2 class="mt-24 border-t border-line pt-5 font-serif text-3xl">{t('ac.digitised')}</h2>
     <form data-ac class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       <label class="grid gap-1 text-sm lg:col-span-1"><span class="eyebrow">{t('ac.title')}</span>
         <input name="q" type="search" placeholder={t('ac.filter')} class="border border-line bg-bg px-2 py-2" /></label>

@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Arcos ogivais e cúpula [EXEMPLO]",
-    "en": "Pointed arches and dome [EXEMPLO]"
+    "en": "Pointed arches and dome [EXEMPLO]",
+    "es": "Arcos apuntados y cúpula [EXEMPLO]",
+    "it": "Archi acuti e cupola [EXEMPLO]",
+    "fr": "Arcs brisés et coupole [EXEMPLO]",
+    "el": "Οξυκόρυφα τόξα και τρούλος [EXEMPLO]"
   },
   "imagem": "taj-mahal",
   "elemento": {
     "pt": "Arco",
-    "en": "Arch"
+    "en": "Arch",
+    "es": "Arco",
+    "it": "Arco",
+    "fr": "Arc",
+    "el": "Τόξο"
   },
   "material": {
     "pt": "Mármore",
-    "en": "Marble"
+    "en": "Marble",
+    "es": "Mármol",
+    "it": "Marmo",
+    "fr": "Marbre",
+    "el": "Μάρμαρο"
   },
   "periodo": {
     "pt": "Moderno (séc. XVII)",
-    "en": "Early modern (17th c.)"
+    "en": "Early modern (17th c.)",
+    "es": "Edad Moderna (s. XVII)",
+    "it": "Età moderna (XVII sec.)",
+    "fr": "Époque moderne (XVIIe s.)",
+    "el": "Νεότεροι χρόνοι (17ος αι.)"
   },
   "estilo": {
     "pt": "Mogol",
-    "en": "Mughal"
+    "en": "Mughal",
+    "es": "Mogol",
+    "it": "Moghul",
+    "fr": "Moghol",
+    "el": "Μογγολικό (Μογκόλ)"
   },
   "tecnica": {
     "pt": "Incrustação",
-    "en": "Inlay"
+    "en": "Inlay",
+    "es": "Incrustación",
+    "it": "Intarsio",
+    "fr": "Incrustation",
+    "el": "Ένθεση"
   },
   "local": "Agra, Índia",
   "ano": "1632–1653",

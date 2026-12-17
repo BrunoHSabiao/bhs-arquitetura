@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Escadaria caiada [EXEMPLO]",
-    "en": "Whitewashed stair [EXEMPLO]"
+    "en": "Whitewashed stair [EXEMPLO]",
+    "es": "Escalera encalada [EXEMPLO]",
+    "it": "Scala imbiancata a calce [EXEMPLO]",
+    "fr": "Escalier chaulé [EXEMPLO]",
+    "el": "Ασβεστωμένη σκάλα [EXEMPLO]"
   },
   "imagem": "santorini",
   "elemento": {
     "pt": "Escada",
-    "en": "Stair"
+    "en": "Stair",
+    "es": "Escalera",
+    "it": "Scala",
+    "fr": "Escalier",
+    "el": "Σκάλα"
   },
   "material": {
     "pt": "Cal",
-    "en": "Lime"
+    "en": "Lime",
+    "es": "Cal",
+    "it": "Calce",
+    "fr": "Chaux",
+    "el": "Ασβέστης"
   },
   "periodo": {
     "pt": "Vernacular",
-    "en": "Vernacular"
+    "en": "Vernacular",
+    "es": "Vernáculo",
+    "it": "Vernacolare",
+    "fr": "Vernaculaire",
+    "el": "Λαϊκή αρχιτεκτονική"
   },
   "estilo": {
     "pt": "Cicládico",
-    "en": "Cycladic"
+    "en": "Cycladic",
+    "es": "Cicládico",
+    "it": "Cicladico",
+    "fr": "Cycladique",
+    "el": "Κυκλαδίτικο"
   },
   "tecnica": {
     "pt": "Caiação",
-    "en": "Limewashing"
+    "en": "Limewashing",
+    "es": "Encalado",
+    "it": "Imbiancatura a calce",
+    "fr": "Badigeon de chaux",
+    "el": "Ασβέστωμα"
   },
   "local": "Santorini, Grécia",
   "ano": "s.d.",

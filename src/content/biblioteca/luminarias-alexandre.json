@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Candelabros da Ponte Alexandre III [EXEMPLO]",
-    "en": "Candelabra of the Pont Alexandre III [EXEMPLO]"
+    "en": "Candelabra of the Pont Alexandre III [EXEMPLO]",
+    "es": "Candelabros del Puente Alejandro III [EXEMPLO]",
+    "it": "Candelabri del Pont Alexandre III [EXEMPLO]",
+    "fr": "Candélabres du pont Alexandre-III [EXEMPLO]",
+    "el": "Κηροπήγια της Γέφυρας Αλεξάνδρου Γ΄ [EXEMPLO]"
   },
   "imagem": "pont-alexandre",
   "elemento": {
     "pt": "Ornamento",
-    "en": "Ornament"
+    "en": "Ornament",
+    "es": "Ornamento",
+    "it": "Ornamento",
+    "fr": "Ornement",
+    "el": "Διάκοσμος"
   },
   "material": {
     "pt": "Bronze",
-    "en": "Bronze"
+    "en": "Bronze",
+    "es": "Bronce",
+    "it": "Bronzo",
+    "fr": "Bronze",
+    "el": "Ορείχαλκος"
   },
   "periodo": {
     "pt": "Séc. XIX",
-    "en": "19th century"
+    "en": "19th century",
+    "es": "Siglo XIX",
+    "it": "XIX secolo",
+    "fr": "XIXe siècle",
+    "el": "19ος αιώνας"
   },
   "estilo": {
     "pt": "Belas-Artes",
-    "en": "Beaux-Arts"
+    "en": "Beaux-Arts",
+    "es": "Beaux-Arts",
+    "it": "Beaux-Arts",
+    "fr": "Beaux-Arts",
+    "el": "Beaux-Arts"
   },
   "tecnica": {
     "pt": "Fundição",
-    "en": "Casting"
+    "en": "Casting",
+    "es": "Fundición",
+    "it": "Fusione",
+    "fr": "Fonte",
+    "el": "Χύτευση"
   },
   "local": "Paris",
   "ano": "1896–1900",

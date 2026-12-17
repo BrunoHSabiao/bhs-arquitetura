@@ -2,7 +2,7 @@
 // COLEÇÕES DE CONTEÚDO — um arquivo por item, dentro de src/content/
 // =====================================================================
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Texto curto em vários idiomas: "texto" ou { pt: "...", en: "..." }
@@ -49,14 +49,19 @@ const atlas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/atlas' }),
   schema: z.object({
     titulo: z.string(),
-    original: z.object({ termo: z.string(), lingua: z.string() }).optional(),
+    // termo original + língua (chave: grego, latim, frances, portugues, italiano, alemao, ingles, japones, espanhol) + significado traduzido
+    original: z.object({ termo: z.string(), lingua: z.enum(['grego', 'latim', 'frances', 'portugues', 'italiano', 'alemao', 'ingles', 'japones', 'espanhol']), significado: ml.optional() }).optional(),
     categoria: z.enum(['estilos', 'edificios', 'arquitetos', 'elementos', 'conceitos', 'urbanismo', 'instituicoes']),
     periodo: z.object({ inicio: z.number(), fim: z.number().optional() }),
+    era: z.enum(['antiguidade', 'medieval', 'moderna', 'xix', 'xx', 'contemporanea', 'atemporal']).optional(), // calculada pelo período se faltar
+    regiao: ml.optional(),            // onde o movimento surgiu (só para movimentos)
+    obras: z.array(z.string()).default([]), // obras-chave (nomes próprios, sem tradução)
     lugar: z.object({ nome: ml, lat: z.number(), lng: z.number() }).optional(),
     autor: z.string().optional(),
     imagem: z.string().optional(),
     desenho: z.string().optional(),   // desenho em linha (src/assets/desenhos)
     legenda: ml.optional(),
+    credito: z.string().default('Unsplash'),   // autor e licença da foto
     palavras: z.array(z.string()).default([]),
     linha: z.array(z.object({ ano: z.number(), texto: ml })).default([]),
     fatos: z.array(z.object({ texto: ml, fonte: z.string() })).default([]),
@@ -91,6 +96,22 @@ const acervo = defineCollection({
   }),
 });
 
+// Documentos públicos do Acervo: leis, normas, mapas CAD, acervos e tratados.
+// tipo "link" abre o site oficial; "download" aponta para um arquivo em public/.
+const documentos = defineCollection({
+  loader: file('src/content/documentos.json'),
+  schema: z.object({
+    grupo: z.enum(['mapas', 'leis', 'municipal', 'normas', 'patrimonio', 'projetos', 'tratados']),
+    titulo: ml,
+    fonte: z.string(),
+    url: z.string(),
+    tipo: z.enum(['link', 'download']).default('link'),
+    formato: z.string().optional(),
+    ano: z.number().optional(),
+    nota: ml.optional(),
+  }),
+});
+
 const tutoriais = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/tutoriais' }),
   schema: z.object({
@@ -103,17 +124,18 @@ const tutoriais = defineCollection({
   }),
 });
 
-const eventos = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/content/eventos' }),
+// Assuntos da página Aprender (planejamento urbano, restauração, iluminação...)
+const assuntos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/assuntos' }),
   schema: z.object({
-    titulo: ml,
-    tipo: z.enum(['curso', 'palestra', 'evento']),
-    inicio: z.coerce.date(),          // use o fuso de Brasília: "2027-01-20T19:00:00-03:00"
-    fim: z.coerce.date().optional(),
-    local: ml,
-    endereco: z.string().optional(),
-    descricao: ml,
-    inscricao: z.string().optional(),
+    titulo: z.string(),
+    ordem: z.number(),
+    desenho: z.string(),
+    topicos: z.array(ml).default([]),       // subtemas, em vários idiomas
+    referencias: z.array(z.string()).default([]), // normas, leis e livros
+    estilos: z.array(z.string()).default([]),     // verbetes de Estilos relacionados
+    resumo: z.string(),
+    traducoes,
   }),
 });
 
@@ -137,4 +159,4 @@ const edicoes = defineCollection({
   schema: z.object({ numero: z.number(), titulo: ml, descricao: ml, capa: z.string(), data: z.coerce.date() }),
 });
 
-export const collections = { projetos, atlas, biblioteca, acervo, tutoriais, eventos, jornal, edicoes };
+export const collections = { projetos, atlas, biblioteca, acervo, tutoriais, assuntos, documentos, jornal, edicoes };

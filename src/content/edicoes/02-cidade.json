@@ -1,1 +1,21 @@
-{ "numero": 2, "titulo": { "pt": "A cidade do interior [EXEMPLO]", "en": "The inland town [EXEMPLO]" }, "descricao": { "pt": "Praças, ferrovias e a forma das cidades do noroeste paulista.", "en": "Squares, railways and the form of towns in north-western São Paulo." }, "capa": "urbanismo-1", "data": "2026-12-01" }
+{
+  "numero": 2,
+  "titulo": {
+    "pt": "A cidade do interior [EXEMPLO]",
+    "en": "The inland town [EXEMPLO]",
+    "es": "La ciudad del interior [EXEMPLO]",
+    "it": "La città dell’entroterra [EXEMPLO]",
+    "fr": "La ville de l’intérieur [EXEMPLO]",
+    "el": "Η πόλη της ενδοχώρας [EXEMPLO]"
+  },
+  "descricao": {
+    "pt": "Praças, ferrovias e a forma das cidades do noroeste paulista.",
+    "en": "Squares, railways and the form of towns in north-western São Paulo.",
+    "es": "Plazas, ferrocarriles y la forma de las ciudades del noroeste paulista.",
+    "it": "Piazze, ferrovie e la forma delle città del nord-ovest paulista.",
+    "fr": "Places, chemins de fer et forme des villes du nord-ouest pauliste.",
+    "el": "Πλατείες, σιδηρόδρομοι και η μορφή των πόλεων του βορειοδυτικού Σάο Πάολο."
+  },
+  "capa": "mirassol-cidade",
+  "data": "2026-12-01"
+}

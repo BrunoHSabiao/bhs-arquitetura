@@ -3,14 +3,13 @@ import Logo from './Logo.astro';
 import Controls from './Controls.astro';
 import { useT, type Lang } from '../i18n/ui';
 import { lurl } from '../lib/util';
-import { TIPOLOGIAS } from '../lib/content';
+import { TIPOLOGIAS, CATEGORIAS } from '../lib/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 
 const nav = [
-  { href: lurl(lang, '/atlas/'), label: t('nav.atlas') },
   { href: lurl(lang, '/biblioteca/'), label: t('nav.library') },
   { href: lurl(lang, '/acervo/'), label: t('nav.archive') },
   { href: lurl(lang, '/aprender/'), label: t('nav.learn') },
@@ -22,6 +21,17 @@ const typs = TIPOLOGIAS.map((k) => ({
   href: k === 'filmes' ? lurl(lang, '/filmes/') : lurl(lang, `/projetos/tipo/${k}/`),
   label: t(`typ.${k}` as any),
 }));
+// Menu Estilos: visão geral, linha do tempo dos movimentos e cada categoria
+const styles = [
+  { href: lurl(lang, '/estilos/'), label: t('a.overview') },
+  { href: lurl(lang, '/estilos/movimentos/'), label: t('a.movements') },
+  ...CATEGORIAS.filter((c) => c !== 'estilos').map((c) => ({ href: lurl(lang, `/estilos/#cat-${c}`), label: t(`cat.${c}` as any) })),
+  { href: lurl(lang, '/estilos/#comparar'), label: t('a.compare') },
+];
+const menus = [
+  { id: 'proj', label: t('nav.projects'), base: lurl(lang, '/projetos/'), items: [{ href: lurl(lang, '/projetos/'), label: t('nav.all') }, ...typs] },
+  { id: 'est', label: t('nav.atlas'), base: lurl(lang, '/estilos/'), items: styles },
+];
 const here = Astro.url.pathname;
 const cur = (h: string) => (here.startsWith(h) ? 'page' : undefined);
 ---
@@ -33,15 +43,17 @@ const cur = (h: string) => (here.startsWith(h) ? 'page' : undefined);
 
     <nav aria-label="Principal" class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-5 text-sm">
-        <li class="relative" data-submenu>
-          <button type="button" aria-expanded="false" aria-controls="sub-proj" class="inline-flex items-center gap-1 py-2 hover:text-accent">
-            {t('nav.projects')} <span aria-hidden="true">▾</span>
-          </button>
-          <ul id="sub-proj" hidden class="absolute left-0 top-full z-50 mt-2 w-56 border border-line bg-bg py-2 shadow-lg">
-            <li><a href={lurl(lang, '/projetos/')} class="block px-4 py-1.5 hover:bg-surface">{t('nav.all')}</a></li>
-            {typs.map((x) => <li><a href={x.href} class="block px-4 py-1.5 hover:bg-surface">{x.label}</a></li>)}
-          </ul>
-        </li>
+        {menus.map((m) => (
+          <li class="relative" data-dropdown>
+            <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls={`sub-${m.id}`}
+              class={`inline-flex items-center gap-1 py-2 hover:text-accent ${here.startsWith(m.base) ? 'text-accent' : ''}`}>
+              {m.label} <span aria-hidden="true">▾</span>
+            </button>
+            <ul id={`sub-${m.id}`} hidden role="menu" class="absolute left-0 top-full z-50 mt-2 w-max min-w-60 border border-line bg-bg py-1 shadow-lg">
+              {m.items.map((x) => <li role="none"><a role="menuitem" href={x.href} class="block whitespace-nowrap px-4 py-2 hover:bg-surface">{x.label}</a></li>)}
+            </ul>
+          </li>
+        ))}
         {nav.map((n) => <li><a href={n.href} aria-current={cur(n.href)} class="py-2 hover:text-accent aria-[current=page]:text-accent">{n.label}</a></li>)}
         <li>
           <a href={lurl(lang, '/busca/')} class="inline-flex items-center py-2 hover:text-accent" aria-label={t('nav.search')}>
@@ -77,6 +89,10 @@ const cur = (h: string) => (here.startsWith(h) ? 'page' : undefined);
         <li><a href={lurl(lang, '/projetos/')}>{t('nav.all')}</a></li>
         {typs.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
       </ul>
+      <p class="eyebrow mb-2">{t('nav.atlas')}</p>
+      <ul class="mb-6 grid grid-cols-2 gap-x-4 gap-y-1 font-serif text-xl">
+        {styles.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
+      </ul>
       <ul class="space-y-2 font-serif text-3xl">
         {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
         <li><a href={lurl(lang, '/missao/')}>{t('nav.mission')}</a></li>
@@ -87,17 +103,6 @@ const cur = (h: string) => (here.startsWith(h) ? 'page' : undefined);
 </header>
 
 <script>
-  // Submenu Projetos
-  document.querySelectorAll<HTMLElement>('[data-submenu]').forEach((li) => {
-    const btn = li.querySelector('button')!;
-    const list = li.querySelector('ul')!;
-    const set = (open: boolean) => { list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', () => set(list.hidden));
-    li.addEventListener('mouseenter', () => set(true));
-    li.addEventListener('mouseleave', () => set(false));
-    li.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
-    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) set(false); });
-  });
   // Menu do celular
   const menu = document.getElementById('mobile-menu')!;
   const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;

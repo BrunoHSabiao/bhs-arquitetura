@@ -31,7 +31,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: d.t
     {atlas.length > 0 && (
       <aside class="mx-auto mt-16 max-w-[68ch] border-t border-line pt-6">
         <p class="eyebrow mb-3">{t('p.related')}</p>
-        <ul class="flex flex-wrap gap-3">{atlas.map((v) => <li><a class="border border-line px-3 py-1 hover:border-accent hover:text-accent" href={lurl(lang, `/atlas/${v.id}/`)}>{localize(v.data, lang).titulo}</a></li>)}</ul>
+        <ul class="flex flex-wrap gap-3">{atlas.map((v) => <li><a class="border border-line px-3 py-1 hover:border-accent hover:text-accent" href={lurl(lang, `/estilos/${v.id}/`)}>{localize(v.data, lang).titulo}</a></li>)}</ul>
       </aside>
     )}
   </article>

@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Nicho central e estátuas [EXEMPLO]",
-    "en": "Central niche and statues [EXEMPLO]"
+    "en": "Central niche and statues [EXEMPLO]",
+    "es": "Nicho central y estatuas [EXEMPLO]",
+    "it": "Nicchia centrale e statue [EXEMPLO]",
+    "fr": "Niche centrale et statues [EXEMPLO]",
+    "el": "Κεντρική κόγχη και αγάλματα [EXEMPLO]"
   },
   "imagem": "trevi",
   "elemento": {
     "pt": "Escultura",
-    "en": "Sculpture"
+    "en": "Sculpture",
+    "es": "Escultura",
+    "it": "Scultura",
+    "fr": "Sculpture",
+    "el": "Γλυπτική"
   },
   "material": {
     "pt": "Travertino",
-    "en": "Travertine"
+    "en": "Travertine",
+    "es": "Travertino",
+    "it": "Travertino",
+    "fr": "Travertin",
+    "el": "Τραβερτίνης"
   },
   "periodo": {
     "pt": "Moderno (séc. XVIII)",
-    "en": "Early modern (18th c.)"
+    "en": "Early modern (18th c.)",
+    "es": "Edad Moderna (s. XVIII)",
+    "it": "Età moderna (XVIII sec.)",
+    "fr": "Époque moderne (XVIIIe s.)",
+    "el": "Νεότεροι χρόνοι (18ος αι.)"
   },
   "estilo": {
     "pt": "Barroco",
-    "en": "Baroque"
+    "en": "Baroque",
+    "es": "Barroco",
+    "it": "Barocco",
+    "fr": "Baroque",
+    "el": "Μπαρόκ"
   },
   "tecnica": {
     "pt": "Talha",
-    "en": "Carving"
+    "en": "Carving",
+    "es": "Talla",
+    "it": "Intaglio",
+    "fr": "Taille",
+    "el": "Γλυφή"
   },
   "local": "Roma",
   "ano": "1732–1762",

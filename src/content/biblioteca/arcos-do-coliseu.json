@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Arcadas superpostas [EXEMPLO]",
-    "en": "Superimposed arcades [EXEMPLO]"
+    "en": "Superimposed arcades [EXEMPLO]",
+    "es": "Arcadas superpuestas [EXEMPLO]",
+    "it": "Arcate sovrapposte [EXEMPLO]",
+    "fr": "Arcades superposées [EXEMPLO]",
+    "el": "Υπερτιθέμενες τοξοστοιχίες [EXEMPLO]"
   },
   "imagem": "coliseu-arcos",
   "elemento": {
     "pt": "Arco",
-    "en": "Arch"
+    "en": "Arch",
+    "es": "Arco",
+    "it": "Arco",
+    "fr": "Arc",
+    "el": "Τόξο"
   },
   "material": {
     "pt": "Travertino",
-    "en": "Travertine"
+    "en": "Travertine",
+    "es": "Travertino",
+    "it": "Travertino",
+    "fr": "Travertin",
+    "el": "Τραβερτίνης"
   },
   "periodo": {
     "pt": "Antiguidade",
-    "en": "Antiquity"
+    "en": "Antiquity",
+    "es": "Antigüedad",
+    "it": "Antichità",
+    "fr": "Antiquité",
+    "el": "Αρχαιότητα"
   },
   "estilo": {
     "pt": "Romano",
-    "en": "Roman"
+    "en": "Roman",
+    "es": "Romano",
+    "it": "Romano",
+    "fr": "Romain",
+    "el": "Ρωμαϊκό"
   },
   "tecnica": {
     "pt": "Cantaria",
-    "en": "Ashlar masonry"
+    "en": "Ashlar masonry",
+    "es": "Cantería",
+    "it": "Muratura in conci",
+    "fr": "Pierre de taille",
+    "el": "Λαξευτή λιθοδομή"
   },
   "local": "Coliseu, Roma",
   "ano": "70–80 d.C.",

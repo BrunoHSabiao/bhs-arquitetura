@@ -1,8 +1,0 @@
-{
-  "titulo": { "pt": "Caminhada do patrimônio: centro histórico de São José do Rio Preto [EXEMPLO]", "en": "Heritage walk: historic centre of São José do Rio Preto [EXEMPLO]", "es": "Paseo patrimonial por São José do Rio Preto [EXEMPLO]", "it": "Passeggiata del patrimonio a São José do Rio Preto [EXEMPLO]", "fr": "Promenade patrimoniale à São José do Rio Preto [EXEMPLO]", "el": "Περίπατος κληρονομιάς στο Σάο Ζοζέ ντο Ρίο Πρέτο [EXEMPLO]" },
-  "tipo": "evento",
-  "inicio": "2027-03-06T08:30:00-03:00",
-  "fim": "2027-03-06T11:30:00-03:00",
-  "local": { "pt": "Praça Dom José Marcondes, São José do Rio Preto", "en": "Praça Dom José Marcondes, São José do Rio Preto" },
-  "descricao": { "pt": "Percurso comentado por edifícios ecléticos e art déco do centro, com desenho de observação.", "en": "A guided route through the eclectic and Art Deco buildings of the centre, with sketching." }
-}

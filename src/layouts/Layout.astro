@@ -128,8 +128,8 @@ const ld = [business, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) :
           document.dispatchEvent(new CustomEvent('bhs-theme', { detail: { dark } }));
         }));
 
-      // ---- Idioma: menus suspensos ----
-      document.querySelectorAll('[data-lang-menu]').forEach((wrap) => {
+      // ---- Menus suspensos (idioma, Projetos, Estilos): abrem no clique ----
+      document.querySelectorAll('[data-dropdown]').forEach((wrap) => {
         const btn = wrap.querySelector('button');
         const list = wrap.querySelector('ul');
         const items = [...list.querySelectorAll('a')];

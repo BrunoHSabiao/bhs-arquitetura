@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Abóbada de biblioteca [EXEMPLO]",
-    "en": "Library vault [EXEMPLO]"
+    "en": "Library vault [EXEMPLO]",
+    "es": "Bóveda de biblioteca [EXEMPLO]",
+    "it": "Volta di biblioteca [EXEMPLO]",
+    "fr": "Voûte de bibliothèque [EXEMPLO]",
+    "el": "Θόλος βιβλιοθήκης [EXEMPLO]"
   },
   "imagem": "biblioteca-abobada",
   "elemento": {
     "pt": "Abóbada",
-    "en": "Vault"
+    "en": "Vault",
+    "es": "Bóveda",
+    "it": "Volta",
+    "fr": "Voûte",
+    "el": "Θόλος"
   },
   "material": {
     "pt": "Madeira",
-    "en": "Timber"
+    "en": "Timber",
+    "es": "Madera",
+    "it": "Legno",
+    "fr": "Bois",
+    "el": "Ξύλο"
   },
   "periodo": {
     "pt": "Séc. XX",
-    "en": "20th century"
+    "en": "20th century",
+    "es": "Siglo XX",
+    "it": "XX secolo",
+    "fr": "XXe siècle",
+    "el": "20ός αιώνας"
   },
   "estilo": {
     "pt": "Contemporâneo",
-    "en": "Contemporary"
+    "en": "Contemporary",
+    "es": "Contemporáneo",
+    "it": "Contemporaneo",
+    "fr": "Contemporain",
+    "el": "Σύγχρονο"
   },
   "tecnica": {
     "pt": "Carpintaria",
-    "en": "Carpentry"
+    "en": "Carpentry",
+    "es": "Carpintería",
+    "it": "Carpenteria",
+    "fr": "Charpenterie",
+    "el": "Ξυλουργική"
   },
   "local": "—",
   "ano": "s.d.",

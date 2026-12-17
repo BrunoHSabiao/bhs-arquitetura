@@ -1,28 +1,52 @@
 {
   "titulo": {
     "pt": "Ordens sobrepostas do Coliseu [EXEMPLO]",
-    "en": "Superimposed orders of the Colosseum [EXEMPLO]"
+    "en": "Superimposed orders of the Colosseum [EXEMPLO]",
+    "es": "Órdenes superpuestos del Coliseo [EXEMPLO]",
+    "it": "Ordini sovrapposti del Colosseo [EXEMPLO]",
+    "fr": "Ordres superposés du Colisée [EXEMPLO]",
+    "el": "Υπερτιθέμενοι ρυθμοί του Κολοσσαίου [EXEMPLO]"
   },
   "imagem": "coliseu",
   "elemento": {
     "pt": "Coluna",
-    "en": "Column"
+    "en": "Column",
+    "es": "Columna",
+    "it": "Colonna",
+    "fr": "Colonne",
+    "el": "Κίονας"
   },
   "material": {
     "pt": "Travertino",
-    "en": "Travertine"
+    "en": "Travertine",
+    "es": "Travertino",
+    "it": "Travertino",
+    "fr": "Travertin",
+    "el": "Τραβερτίνης"
   },
   "periodo": {
     "pt": "Antiguidade",
-    "en": "Antiquity"
+    "en": "Antiquity",
+    "es": "Antigüedad",
+    "it": "Antichità",
+    "fr": "Antiquité",
+    "el": "Αρχαιότητα"
   },
   "estilo": {
     "pt": "Romano",
-    "en": "Roman"
+    "en": "Roman",
+    "es": "Romano",
+    "it": "Romano",
+    "fr": "Romain",
+    "el": "Ρωμαϊκό"
   },
   "tecnica": {
     "pt": "Cantaria",
-    "en": "Ashlar masonry"
+    "en": "Ashlar masonry",
+    "es": "Cantería",
+    "it": "Muratura in conci",
+    "fr": "Pierre de taille",
+    "el": "Λαξευτή λιθοδομή"
   },
   "local": "Roma",
   "ano": "80 d.C.",
