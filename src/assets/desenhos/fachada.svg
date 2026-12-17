@@ -1,0 +1,11 @@
+<svg viewBox="0 0 400 280" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg" role="img"><title>Composição de fachada tripartida</title>
+<path d="M10 250h380" stroke-width="2"/>
+<path d="M40 250V70h320v180" stroke-width="2"/>
+<path d="M30 70h340M34 60h332v10M150 60l50-30 50 30" />
+<path d="M40 210h320M40 130h320" stroke-dasharray="3 3"/>
+<g><rect x="70" y="150" width="36" height="50"/><rect x="140" y="150" width="36" height="50"/><rect x="224" y="150" width="36" height="50"/><rect x="294" y="150" width="36" height="50"/>
+<rect x="70" y="85" width="36" height="34"/><rect x="140" y="85" width="36" height="34"/><rect x="182" y="85" width="36" height="34"/><rect x="224" y="85" width="36" height="34"/><rect x="294" y="85" width="36" height="34"/>
+<path d="M182 250v-76a18 18 0 0 1 36 0v76"/></g>
+<path d="M200 20v240" stroke-dasharray="8 4 2 4" stroke-width=".8"/>
+<g font-family="Inter, sans-serif" font-size="10" fill="currentColor" stroke="none"><text x="362" y="235">base</text><text x="362" y="170">corpo</text><text x="362" y="100">coroamento</text></g>
+</svg>

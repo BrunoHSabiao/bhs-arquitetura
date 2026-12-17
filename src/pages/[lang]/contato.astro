@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MapView from '../../components/MapView.astro';
+import { LANGS, useT, type Lang } from '../../i18n/ui';
+import { SITE, formAction } from '../../config/site';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const id = SITE.forms.contactFormspreeId;
+const field = 'border-b border-fg bg-transparent py-2 text-lg outline-none focus:border-accent';
+---
+<Layout lang={lang} title={t('nav.contact')}>
+  <div class="mx-auto grid max-w-[1600px] gap-16 px-4 py-16 md:px-8 lg:grid-cols-2">
+    <div>
+      <h1 class="font-serif text-5xl md:text-7xl">{t('nav.contact')}</h1>
+      <p class="mt-6 max-w-lg font-serif text-xl text-muted">{t('c.intro')}</p>
+      <form class="mt-10 grid gap-6" method="POST" action={formAction(id)} data-form data-configured={id !== 'SEU_ID' ? '1' : '0'}>
+        <label class="grid gap-1"><span class="eyebrow">{t('c.name')}</span><input required name="nome" autocomplete="name" class={field} /></label>
+        <label class="grid gap-1"><span class="eyebrow">{t('c.email')}</span><input required type="email" name="email" autocomplete="email" class={field} /></label>
+        <label class="grid gap-1"><span class="eyebrow">{t('c.message')}</span><textarea required name="mensagem" rows="5" class={field}></textarea></label>
+        <input type="hidden" name="_subject" value="Contato pelo site BHS" />
+        <input type="hidden" name="idioma" value={lang} />
+        <div><button class="bg-fg px-8 py-3 text-bg hover:bg-accent hover:text-accent-fg">{t('c.send')}</button></div>
+        <p class="text-sm text-muted" data-form-msg hidden data-msg-nc={t('c.notConfigured')}></p>
+      </form>
+    </div>
+    <div class="space-y-8">
+      <dl class="grid gap-6 text-lg">
+        <div><dt class="eyebrow">{t('c.address')}</dt><dd><address class="not-italic">{SITE.address.street}<br />{SITE.address.locality} – {SITE.address.region}, {SITE.address.postalCode}</address></dd></div>
+        <div><dt class="eyebrow">{t('c.phone')}</dt><dd><a class="hover:text-accent" href={`https://wa.me/${SITE.whatsapp}`}>{SITE.phone}</a></dd></div>
+        <div><dt class="eyebrow">{t('c.email')}</dt><dd><a class="hover:text-accent" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+      </dl>
+      <MapView label={`${t('a.map')}: BHS, Mirassol`} points={[{ ...SITE.geo, label: 'BHS Arquitetura e Urbanismo — Mirassol, SP' }]} height="420px" zoom={15} />
+    </div>
+  </div>
+</Layout>

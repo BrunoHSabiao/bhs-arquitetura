@@ -1,0 +1,113 @@
+---
+import Logo from './Logo.astro';
+import Controls from './Controls.astro';
+import { useT, type Lang } from '../i18n/ui';
+import { lurl } from '../lib/util';
+import { TIPOLOGIAS } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+
+const nav = [
+  { href: lurl(lang, '/atlas/'), label: t('nav.atlas') },
+  { href: lurl(lang, '/biblioteca/'), label: t('nav.library') },
+  { href: lurl(lang, '/acervo/'), label: t('nav.archive') },
+  { href: lurl(lang, '/aprender/'), label: t('nav.learn') },
+  { href: lurl(lang, '/jornal/'), label: t('nav.journal') },
+  { href: lurl(lang, '/estudio/'), label: t('nav.studio') },
+  { href: lurl(lang, '/contato/'), label: t('nav.contact') },
+];
+const typs = TIPOLOGIAS.map((k) => ({
+  href: k === 'filmes' ? lurl(lang, '/filmes/') : lurl(lang, `/projetos/tipo/${k}/`),
+  label: t(`typ.${k}` as any),
+}));
+const here = Astro.url.pathname;
+const cur = (h: string) => (here.startsWith(h) ? 'page' : undefined);
+---
+<header class="fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-[1600px] items-center gap-4 px-4 md:px-8">
+    <a href={lurl(lang)} class="shrink-0" aria-label="BHS — Arquitetura e Urbanismo">
+      <Logo />
+    </a>
+
+    <nav aria-label="Principal" class="ml-auto hidden xl:block">
+      <ul class="flex items-center gap-5 text-sm">
+        <li class="relative" data-submenu>
+          <button type="button" aria-expanded="false" aria-controls="sub-proj" class="inline-flex items-center gap-1 py-2 hover:text-accent">
+            {t('nav.projects')} <span aria-hidden="true">▾</span>
+          </button>
+          <ul id="sub-proj" hidden class="absolute left-0 top-full z-50 mt-2 w-56 border border-line bg-bg py-2 shadow-lg">
+            <li><a href={lurl(lang, '/projetos/')} class="block px-4 py-1.5 hover:bg-surface">{t('nav.all')}</a></li>
+            {typs.map((x) => <li><a href={x.href} class="block px-4 py-1.5 hover:bg-surface">{x.label}</a></li>)}
+          </ul>
+        </li>
+        {nav.map((n) => <li><a href={n.href} aria-current={cur(n.href)} class="py-2 hover:text-accent aria-[current=page]:text-accent">{n.label}</a></li>)}
+        <li>
+          <a href={lurl(lang, '/busca/')} class="inline-flex items-center py-2 hover:text-accent" aria-label={t('nav.search')}>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Controles sempre visíveis (também no celular) -->
+    <div class="ml-auto xl:ml-2">
+      <Controls lang={lang} id="top" />
+    </div>
+
+    <button type="button" class="xl:hidden rounded-full p-2 hover:bg-surface" data-menu-open aria-controls="mobile-menu" aria-expanded="false">
+      <span class="sr-only">{t('nav.menu')}</span>
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+
+  <!-- Menu do celular -->
+  <div id="mobile-menu" hidden class="xl:hidden fixed inset-0 top-0 z-50 overflow-y-auto bg-bg">
+    <div class="flex h-16 items-center justify-between border-b border-line px-4">
+      <Controls lang={lang} id="mob" />
+      <button type="button" data-menu-close class="rounded-full p-2 hover:bg-surface">
+        <span class="sr-only">{t('nav.close')}</span>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Menu" class="px-6 py-6">
+      <p class="eyebrow mb-2">{t('nav.projects')}</p>
+      <ul class="mb-6 grid grid-cols-2 gap-x-4 gap-y-1 font-serif text-xl">
+        <li><a href={lurl(lang, '/projetos/')}>{t('nav.all')}</a></li>
+        {typs.map((x) => <li><a href={x.href}>{x.label}</a></li>)}
+      </ul>
+      <ul class="space-y-2 font-serif text-3xl">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href={lurl(lang, '/missao/')}>{t('nav.mission')}</a></li>
+        <li><a href={lurl(lang, '/busca/')}>{t('nav.search')}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Submenu Projetos
+  document.querySelectorAll<HTMLElement>('[data-submenu]').forEach((li) => {
+    const btn = li.querySelector('button')!;
+    const list = li.querySelector('ul')!;
+    const set = (open: boolean) => { list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => set(list.hidden));
+    li.addEventListener('mouseenter', () => set(true));
+    li.addEventListener('mouseleave', () => set(false));
+    li.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) set(false); });
+  });
+  // Menu do celular
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+  const setMenu = (open: boolean) => {
+    menu.hidden = !open; openBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    (open ? closeBtn : openBtn).focus();
+  };
+  openBtn.addEventListener('click', () => setMenu(true));
+  closeBtn.addEventListener('click', () => setMenu(false));
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+</script>

@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Ponte de Rialto [EXEMPLO]",
+    "en": "Rialto Bridge [EXEMPLO]"
+  },
+  "imagem": "rialto",
+  "elemento": {
+    "pt": "Arco",
+    "en": "Arch"
+  },
+  "material": {
+    "pt": "Pedra da Ístria",
+    "en": "Istrian stone"
+  },
+  "periodo": {
+    "pt": "Renascimento",
+    "en": "Renaissance"
+  },
+  "estilo": {
+    "pt": "Renascentista",
+    "en": "Renaissance"
+  },
+  "tecnica": {
+    "pt": "Cantaria",
+    "en": "Ashlar masonry"
+  },
+  "local": "Veneza",
+  "ano": "1588–1591",
+  "autor": "Antonio da Ponte",
+  "fonte": "Unsplash (photo-1523906834658)"
+}

@@ -1,0 +1,7 @@
+<svg viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-width="1.4" xmlns="http://www.w3.org/2000/svg" role="img"><title>Perfis de molduras</title>
+<g transform="translate(20 30)"><path d="M0 140V40h10v-10h40v100H0"/><text x="0" y="160" font-size="10" font-family="Inter" fill="currentColor" stroke="none">filete</text></g>
+<g transform="translate(90 30)"><path d="M0 140V40c25 0 50 25 50 50v50z"/><text x="0" y="160" font-size="10" font-family="Inter" fill="currentColor" stroke="none">toro / quarto</text></g>
+<g transform="translate(170 30)"><path d="M0 140V40c0 28 50 22 50 50v50z"/><text x="0" y="160" font-size="10" font-family="Inter" fill="currentColor" stroke="none">gola reta</text></g>
+<g transform="translate(250 30)"><path d="M0 140V40c28 0 22 50 50 50v50z"/><text x="0" y="160" font-size="10" font-family="Inter" fill="currentColor" stroke="none">gola reversa</text></g>
+<g transform="translate(330 30)"><path d="M0 140V40h50v12c-30 0-30 40 0 40v48z"/><text x="0" y="160" font-size="10" font-family="Inter" fill="currentColor" stroke="none">escócia</text></g>
+</svg>

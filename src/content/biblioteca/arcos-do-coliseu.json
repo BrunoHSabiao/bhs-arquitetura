@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Arcadas superpostas [EXEMPLO]",
+    "en": "Superimposed arcades [EXEMPLO]"
+  },
+  "imagem": "coliseu-arcos",
+  "elemento": {
+    "pt": "Arco",
+    "en": "Arch"
+  },
+  "material": {
+    "pt": "Travertino",
+    "en": "Travertine"
+  },
+  "periodo": {
+    "pt": "Antiguidade",
+    "en": "Antiquity"
+  },
+  "estilo": {
+    "pt": "Romano",
+    "en": "Roman"
+  },
+  "tecnica": {
+    "pt": "Cantaria",
+    "en": "Ashlar masonry"
+  },
+  "local": "Coliseu, Roma",
+  "ano": "70–80 d.C.",
+  "autor": "Vespasiano e Tito",
+  "fonte": "Unsplash (photo-1515542622106)"
+}

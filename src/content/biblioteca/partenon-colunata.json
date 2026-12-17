@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Colunata dórica [EXEMPLO]",
+    "en": "Doric colonnade [EXEMPLO]"
+  },
+  "imagem": "partenon",
+  "elemento": {
+    "pt": "Coluna",
+    "en": "Column"
+  },
+  "material": {
+    "pt": "Mármore",
+    "en": "Marble"
+  },
+  "periodo": {
+    "pt": "Antiguidade",
+    "en": "Antiquity"
+  },
+  "estilo": {
+    "pt": "Grego",
+    "en": "Greek"
+  },
+  "tecnica": {
+    "pt": "Cantaria",
+    "en": "Ashlar masonry"
+  },
+  "local": "Atenas",
+  "ano": "447–432 a.C.",
+  "autor": "Ictino e Calícrates",
+  "fonte": "Unsplash (photo-1603565816030)"
+}

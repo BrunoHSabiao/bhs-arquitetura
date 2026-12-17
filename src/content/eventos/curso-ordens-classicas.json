@@ -1,0 +1,9 @@
+{
+  "titulo": { "pt": "Curso: As cinco ordens, desenho à mão [EXEMPLO]", "en": "Course: The five orders, drawn by hand [EXEMPLO]", "es": "Curso: Los cinco órdenes, dibujo a mano [EXEMPLO]", "it": "Corso: I cinque ordini, disegno a mano [EXEMPLO]", "fr": "Cours : Les cinq ordres, dessin à la main [EXEMPLO]", "el": "Μάθημα: Οι πέντε ρυθμοί, σχέδιο με το χέρι [EXEMPLO]" },
+  "tipo": "curso",
+  "inicio": "2027-01-20T19:00:00-03:00",
+  "fim": "2027-02-24T22:00:00-03:00",
+  "local": { "pt": "Estúdio BHS, Mirassol", "en": "BHS Studio, Mirassol" },
+  "endereco": "Rua [EXEMPLO], 123 — Mirassol, SP",
+  "descricao": { "pt": "Seis encontros semanais de desenho das ordens toscana, dórica, jônica, coríntia e compósita segundo Vignola.", "en": "Six weekly sessions drawing the Tuscan, Doric, Ionic, Corinthian and Composite orders after Vignola." }
+}

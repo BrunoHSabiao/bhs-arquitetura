@@ -1,0 +1,94 @@
+---
+// DOCUMENTO DO ACERVO: visualizador de páginas com zoom e arrasto + ensaio editorial
+import { getCollection, render } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import Drawing from '../../../components/Drawing.astro';
+import { LANGS, useT, type Lang } from '../../../i18n/ui';
+import { img, localize, lurl, tx } from '../../../lib/util';
+export async function getStaticPaths() {
+  const ds = await getCollection('acervo');
+  return LANGS.flatMap((lang) => ds.map((doc) => ({ params: { lang, slug: doc.id }, props: { doc } })));
+}
+const { doc } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const d = localize(doc.data, lang);
+const { Content } = await render(doc);
+const big = await Promise.all(doc.data.paginas.map((p) => p.imagem ? getImage({ src: img(p.imagem), width: 2000, format: 'webp' }) : null));
+const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.titulo, author: doc.data.autor, publisher: doc.data.editor,
+  dateCreated: String(doc.data.ano), locationCreated: doc.data.cidade, inLanguage: tx(doc.data.idioma, 'pt-br') };
+---
+<Layout lang={lang} title={`${d.titulo} — ${t('nav.archive')}`} description={d.resumo} jsonld={ld} ptOnly={!d.translated}>
+  <article class="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
+    <p class="eyebrow"><a class="hover:text-accent" href={lurl(lang, '/acervo/')}>{t('nav.archive')}</a></p>
+    <h1 class="mt-3 max-w-5xl font-serif text-4xl leading-tight md:text-6xl">{d.titulo}</h1>
+    <p class="mt-3 text-muted">{doc.data.autor} · {doc.data.editor} · {doc.data.cidade}, {doc.data.ano} · {tx(doc.data.idioma, lang)}</p>
+
+    <!-- Visualizador -->
+    <section class="mt-10" aria-label={t('ac.viewer')}>
+      <div class="flex flex-wrap items-center gap-2 border border-b-0 border-line px-3 py-2 text-sm">
+        <span data-v-page class="mr-auto"></span>
+        <button type="button" data-v="prev" class="px-2 py-1 hover:text-accent" aria-label={t('p.prev')}>←</button>
+        <button type="button" data-v="next" class="px-2 py-1 hover:text-accent" aria-label={t('p.next')}>→</button>
+        <button type="button" data-v="out" class="px-2 py-1 hover:text-accent" aria-label={t('ac.zoomOut')}>−</button>
+        <button type="button" data-v="in" class="px-2 py-1 hover:text-accent" aria-label={t('ac.zoomIn')}>+</button>
+        <button type="button" data-v="fit" class="px-2 py-1 hover:text-accent">{t('ac.reset')}</button>
+      </div>
+      <div data-stage class="relative h-[70vh] cursor-grab touch-none overflow-hidden border border-line bg-surface tt" tabindex="0" aria-label={t('ac.viewer')}>
+        {doc.data.paginas.map((p, i) => (
+          <div data-page={i} hidden={i !== 0} class="absolute inset-0 flex items-center justify-center p-6">
+            <div data-zoom class="h-full w-full origin-center transition-transform duration-150">
+              {p.imagem ? <img src={big[i]!.src} alt={tx(p.legenda, lang)} class="h-full w-full object-contain" draggable="false" />
+                : <Drawing name={p.desenho!} label={tx(p.legenda, lang)} class="h-full [&_svg]:h-full [&_svg]:w-full" />}
+            </div>
+          </div>
+        ))}
+      </div>
+      <ol class="mt-3 flex gap-3 overflow-x-auto">
+        {doc.data.paginas.map((p, i) => (
+          <li><button type="button" data-thumb={i} class="block w-20 border border-line p-1 aria-[current=true]:border-accent" aria-label={`${t('ac.page')} ${i + 1}: ${tx(p.legenda, lang)}`}>
+            {p.imagem ? <Picture src={img(p.imagem)} alt="" formats={['webp']} widths={[160]} sizes="80px" class="aspect-[3/4] w-full object-cover" />
+              : <Drawing name={p.desenho!} class="aspect-[3/4] overflow-hidden" />}
+          </button></li>
+        ))}
+      </ol>
+      <p data-v-cap class="mt-2 text-xs text-muted"></p>
+    </section>
+
+    <section class="mt-16 grid gap-10 lg:grid-cols-[1fr_2fr]" aria-labelledby="essay">
+      <h2 id="essay" class="eyebrow">{t('ac.essay')}</h2>
+      <div class="prose-bhs" lang={d.translated ? undefined : 'pt-BR'}>{d.corpoHtml ? <Fragment set:html={d.corpoHtml} /> : <Content />}</div>
+    </section>
+  </article>
+  <script type="application/json" id="v-data" set:html={JSON.stringify({ caps: doc.data.paginas.map((p, i) => `${t('fig')} ${i + 1} — ${tx(p.legenda, lang)}. [EXEMPLO]`), page: t('ac.page') })} />
+</Layout>
+<script>
+  const { caps, page } = JSON.parse(document.getElementById('v-data')!.textContent!);
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const pages = [...stage.querySelectorAll<HTMLElement>('[data-page]')];
+  const thumbs = [...document.querySelectorAll<HTMLElement>('[data-thumb]')];
+  let i = 0, z = 1, x = 0, y = 0;
+  const apply = () => { const el = pages[i].querySelector<HTMLElement>('[data-zoom]')!; el.style.transform = `translate(${x}px,${y}px) scale(${z})`; };
+  const go = (n: number) => {
+    i = (n + pages.length) % pages.length; z = 1; x = 0; y = 0;
+    pages.forEach((p, k) => (p.hidden = k !== i)); thumbs.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    document.querySelector('[data-v-page]')!.textContent = `${page} ${i + 1} / ${pages.length}`;
+    document.querySelector('[data-v-cap]')!.textContent = caps[i]; apply();
+  };
+  const zoom = (f: number) => { z = Math.min(6, Math.max(1, z * f)); if (z === 1) { x = 0; y = 0; } apply(); };
+  document.querySelectorAll<HTMLElement>('[data-v]').forEach((b) => b.addEventListener('click', () => {
+    ({ prev: () => go(i - 1), next: () => go(i + 1), in: () => zoom(1.4), out: () => zoom(1 / 1.4), fit: () => { z = 1; x = 0; y = 0; apply(); } } as any)[b.dataset.v!]();
+  }));
+  thumbs.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.thumb))));
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+  let drag = false, sx = 0, sy = 0;
+  stage.addEventListener('pointerdown', (e) => { drag = true; sx = e.clientX - x; sy = e.clientY - y; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', (e) => { if (drag && z > 1) { x = e.clientX - sx; y = e.clientY - sy; apply(); } });
+  stage.addEventListener('pointerup', () => (drag = false));
+  stage.addEventListener('keydown', (e) => {
+    const k: Record<string, () => void> = { ArrowLeft: () => go(i - 1), ArrowRight: () => go(i + 1), '+': () => zoom(1.4), '=': () => zoom(1.4), '-': () => zoom(1 / 1.4), '0': () => { z = 1; x = 0; y = 0; apply(); } };
+    if (k[e.key]) { e.preventDefault(); k[e.key](); }
+  });
+  go(0);
+</script>

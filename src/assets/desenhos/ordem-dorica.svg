@@ -1,0 +1,9 @@
+<svg viewBox="0 0 200 400" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg" role="img"><title>Ordem dórica</title>
+<path d="M30 30h140v14H30zM36 44h128v40H36zM34 84h132v10H34z" />
+<g><path d="M52 50v28M60 50v28M98 50v28M106 50v28M144 50v28M152 50v28"/><rect x="48" y="50" width="16" height="28"/><rect x="94" y="50" width="16" height="28"/><rect x="140" y="50" width="16" height="28"/></g>
+<path d="M60 94h80v10H60z"/><path d="M62 104c0 10 8 14 10 14h56c2 0 10-4 10-14"/>
+<path d="M72 118c-2 90-4 170-6 252M128 118c2 90 4 170 6 252"/>
+<g stroke-width=".6"><path d="M86 120v250M100 120v250M114 120v250"/></g>
+<path d="M50 370h100v10H50z" stroke-width="1.6"/><path d="M40 380h120"/>
+<g font-family="Inter, sans-serif" font-size="8" fill="currentColor" stroke="none"><text x="172" y="40">cornija</text><text x="168" y="68">friso</text><text x="168" y="92">arquitrave</text><text x="144" y="112">capitel</text><text x="138" y="240">fuste</text></g>
+</svg>

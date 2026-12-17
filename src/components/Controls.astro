@@ -1,0 +1,43 @@
+---
+// Seletor de tema (Claro/Escuro) + seletor de idioma.
+// Usado no topo e repetido no menu do celular e no rodapé (id diferente).
+import { LANGS, LANG_META, useT, type Lang } from '../i18n/ui';
+import { swapLang } from '../lib/util';
+
+interface Props { lang: Lang; id: string; showTheme?: boolean; up?: boolean }
+const { lang, id, showTheme = true, up = false } = Astro.props;
+const t = useT(lang);
+const path = Astro.url.pathname;
+---
+<div class="flex items-center gap-1">
+  {showTheme && (
+    <button type="button" data-theme-toggle
+      class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm hover:bg-surface"
+      aria-label={t('theme.toggle')} title={t('theme.toggle')}
+      data-label-light={t('theme.light')} data-label-dark={t('theme.dark')}>
+      <!-- sol -->
+      <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <!-- lua -->
+      <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <span class="sr-only" data-theme-text>{t('theme.light')}</span>
+    </button>
+  )}
+  <div class="relative" data-lang-menu>
+    <button type="button" id={`lang-btn-${id}`} aria-haspopup="true" aria-expanded="false" aria-controls={`lang-list-${id}`}
+      class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium tracking-wide hover:bg-surface">
+      <span class="sr-only">{t('lang.label')}: </span>{LANG_META[lang].label}<span aria-hidden="true">▾</span>
+    </button>
+    <ul id={`lang-list-${id}`} hidden role="menu" aria-labelledby={`lang-btn-${id}`}
+      class={`absolute right-0 z-50 w-max min-w-56 border border-line bg-bg py-1 shadow-lg ${up ? 'bottom-full mb-2' : 'mt-2'}`}>
+      {LANGS.map((l) => (
+        <li role="none">
+          <a role="menuitem" href={swapLang(path, l)} hreflang={LANG_META[l].html} lang={LANG_META[l].html} data-set-lang={l}
+            aria-current={l === lang ? 'true' : undefined}
+            class={`flex justify-between gap-4 px-4 py-2 text-sm hover:bg-surface ${l === lang ? 'text-accent' : ''}`}>
+            <span>{LANG_META[l].native}</span><span class="whitespace-nowrap text-muted">{LANG_META[l].label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

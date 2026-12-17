@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Tema escuro por classe .dark no <html> (equivale a darkMode: 'class') */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------
+   DESIGN TOKENS — os dois temas
+   --------------------------------------------------------------- */
+:root {
+  --bg: #f5f3ee;
+  --surface: #ece9e2;
+  --fg: #111111;
+  --muted: #6b6862;
+  --line: #ddd9d0;
+  --accent: #a4462b;      /* terracota — 5,4:1 sobre o fundo claro */
+  --accent-fg: #ffffff;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0b0b0a;
+  --surface: #161614;
+  --fg: #f3f0e9;
+  --muted: #a8a59e;
+  --line: #2a2926;
+  --accent: #d9785a;      /* terracota clareada — 6,3:1 sobre o fundo escuro */
+  --accent-fg: #0b0b0a;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-serif: "EB Garamond", "Noto Serif", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans", system-ui, sans-serif;
+}
+
+html { background: var(--bg); color: var(--fg); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* Transição suave ao trocar o tema (ligada só depois do carregamento) */
+html.theme-ready, html.theme-ready body, html.theme-ready header, html.theme-ready footer,
+html.theme-ready .tt { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { text-underline-offset: .2em; }
+
+/* Texto editorial (memoriais, verbetes, artigos) */
+.prose-bhs { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.65; max-width: 68ch; }
+.prose-bhs p { margin: 0 0 1em; }
+.prose-bhs h2 { font-size: 1.6rem; margin: 1.6em 0 .5em; line-height: 1.2; }
+.prose-bhs h3 { font-size: 1.3rem; margin: 1.4em 0 .4em; }
+.prose-bhs a { color: var(--accent); text-decoration: underline; }
+.prose-bhs blockquote { border-left: 2px solid var(--accent); padding-left: 1em; font-style: italic; color: var(--muted); margin: 1.2em 0; }
+.prose-bhs ul, .prose-bhs ol { padding-left: 1.2em; margin-bottom: 1em; }
+.prose-bhs ul { list-style: disc; } .prose-bhs ol { list-style: decimal; }
+.prose-bhs em { font-style: italic; }
+
+.eyebrow { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bignum { font-family: var(--font-serif); font-size: clamp(3rem, 8vw, 6rem); line-height: 1; color: var(--accent); font-variant-numeric: lining-nums; }
+
+/* Leaflet sem ícones de imagem (usamos circleMarker) */
+.leaflet-container { background: var(--surface); font-family: var(--font-sans); }
+.dark .leaflet-tile { filter: brightness(.75) contrast(1.1) saturate(.6); }

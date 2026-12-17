@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Ponte e cúpula ao entardecer [EXEMPLO]",
+    "en": "Bridge and dome at dusk [EXEMPLO]"
+  },
+  "imagem": "sant-angelo",
+  "elemento": {
+    "pt": "Arco",
+    "en": "Arch"
+  },
+  "material": {
+    "pt": "Pedra",
+    "en": "Stone"
+  },
+  "periodo": {
+    "pt": "Antiguidade",
+    "en": "Antiquity"
+  },
+  "estilo": {
+    "pt": "Romano",
+    "en": "Roman"
+  },
+  "tecnica": {
+    "pt": "Cantaria",
+    "en": "Ashlar masonry"
+  },
+  "local": "Roma",
+  "ano": "134 d.C.",
+  "autor": "Adriano",
+  "fonte": "Unsplash (photo-1529260830199)"
+}

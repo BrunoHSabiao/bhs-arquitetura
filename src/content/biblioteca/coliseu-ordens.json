@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Ordens sobrepostas do Coliseu [EXEMPLO]",
+    "en": "Superimposed orders of the Colosseum [EXEMPLO]"
+  },
+  "imagem": "coliseu",
+  "elemento": {
+    "pt": "Coluna",
+    "en": "Column"
+  },
+  "material": {
+    "pt": "Travertino",
+    "en": "Travertine"
+  },
+  "periodo": {
+    "pt": "Antiguidade",
+    "en": "Antiquity"
+  },
+  "estilo": {
+    "pt": "Romano",
+    "en": "Roman"
+  },
+  "tecnica": {
+    "pt": "Cantaria",
+    "en": "Ashlar masonry"
+  },
+  "local": "Roma",
+  "ano": "80 d.C.",
+  "autor": "Vespasiano e Tito",
+  "fonte": "Unsplash (photo-1552832230)"
+}

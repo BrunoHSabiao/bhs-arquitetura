@@ -1,0 +1,90 @@
+---
+import Logo from './Logo.astro';
+import Controls from './Controls.astro';
+import { useT, type Lang } from '../i18n/ui';
+import { lurl } from '../lib/util';
+import { SITE, formAction } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const map = [
+  [t('nav.projects'), '/projetos/'], [t('typ.filmes'), '/filmes/'], [t('nav.atlas'), '/atlas/'],
+  [t('nav.library'), '/biblioteca/'], [t('nav.archive'), '/acervo/'], [t('nav.learn'), '/aprender/'],
+  [t('nav.journal'), '/jornal/'], [t('nav.studio'), '/estudio/'], [t('nav.mission'), '/missao/'],
+  [t('nav.contact'), '/contato/'], [t('nav.search'), '/busca/'],
+];
+const nlId = SITE.forms.newsletterFormspreeId;
+---
+<footer class="mt-32 border-t border-line" data-pagefind-ignore>
+  <!-- Newsletter -->
+  <section class="mx-auto grid max-w-[1600px] gap-8 px-4 py-16 md:grid-cols-2 md:px-8" aria-labelledby="nl-title">
+    <div>
+      <h2 id="nl-title" class="font-serif text-4xl">{t('news.title')}</h2>
+      <p class="mt-3 max-w-md text-muted">{t('news.text')}</p>
+    </div>
+    <form class="flex flex-wrap items-end gap-3 self-end" method="POST" action={formAction(nlId)} data-form data-configured={nlId !== 'SEU_ID' ? '1' : '0'}>
+      <label class="flex min-w-60 flex-1 flex-col gap-1 text-sm">
+        <span class="eyebrow">{t('news.email')}</span>
+        <input required type="email" name="email" autocomplete="email" class="border-b border-fg bg-transparent py-2 text-lg outline-none focus:border-accent" />
+      </label>
+      <input type="hidden" name="_subject" value="Newsletter BHS" />
+      <input type="hidden" name="idioma" value={lang} />
+      <button class="bg-fg px-6 py-3 text-bg hover:bg-accent hover:text-accent-fg">{t('news.subscribe')}</button>
+      <p class="w-full text-sm text-muted" data-form-msg hidden data-msg-nc={t('c.notConfigured')}></p>
+    </form>
+  </section>
+
+  <div class="border-t border-line">
+    <div class="mx-auto grid max-w-[1600px] gap-10 px-4 py-14 md:grid-cols-4 md:px-8">
+      <div class="md:col-span-2">
+        <Logo />
+        <p class="mt-6 font-serif text-xl">BHS Arquitetura e Urbanismo — Mirassol, SP</p>
+        <address class="mt-3 not-italic text-sm leading-relaxed text-muted">
+          {SITE.address.street}<br />{SITE.address.locality} – {SITE.address.region}, {SITE.address.postalCode}<br />
+          <a class="hover:text-accent" href={`tel:${SITE.phone.replace(/[^+\d]/g, '')}`}>{SITE.phone}</a> ·
+          <a class="hover:text-accent" href={`https://wa.me/${SITE.whatsapp}`}>WhatsApp</a><br />
+          <a class="hover:text-accent" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </address>
+        <p class="eyebrow mt-6">{t('f.social')}</p>
+        <ul class="mt-2 flex gap-4 text-sm">
+          <li><a class="hover:text-accent" href={SITE.social.instagram}>Instagram</a></li>
+          <li><a class="hover:text-accent" href={SITE.social.youtube}>YouTube</a></li>
+          <li><a class="hover:text-accent" href={SITE.social.linkedin}>LinkedIn</a></li>
+        </ul>
+      </div>
+      <nav aria-labelledby="ft-map">
+        <p id="ft-map" class="eyebrow">{t('f.sitemap')}</p>
+        <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm md:grid-cols-1">
+          {map.map(([l, p]) => <li><a class="hover:text-accent" href={lurl(lang, p)}>{l}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <p class="eyebrow">{t('lang.label')}</p>
+        <div class="mt-2 -ml-2"><Controls lang={lang} id="foot" showTheme={false} up /></div>
+      </div>
+    </div>
+    <div class="mx-auto flex max-w-[1600px] flex-wrap justify-between gap-2 px-4 pb-10 text-xs text-muted md:px-8">
+      <p>© 2026 BHS Arquitetura e Urbanismo</p>
+      <p>{t('f.example')}</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Formulários (newsletter e contato) via Formspree, sem servidor próprio
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((f) => {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = f.querySelector<HTMLElement>('[data-form-msg]')!;
+      msg.hidden = false;
+      if (f.dataset.configured !== '1') { msg.textContent = msg.dataset.msgNc!; return; }
+      msg.textContent = '…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        msg.textContent = r.ok ? '✓' : '×';
+        if (r.ok) f.reset();
+      } catch { msg.textContent = '×'; }
+    });
+  });
+</script>

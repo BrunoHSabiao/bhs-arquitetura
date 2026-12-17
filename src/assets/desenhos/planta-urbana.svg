@@ -1,0 +1,12 @@
+<svg viewBox="0 0 400 280" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg" role="img"><title>Plano urbano esquemático da Praça da Matriz</title>
+<g stroke-width="1"><path d="M0 60h400M0 220h400M80 0v280M320 0v280"/><path d="M0 20h400M0 260h400M40 0v280M360 0v280" stroke-dasharray="2 4"/></g>
+<rect x="110" y="90" width="180" height="100" stroke-width="2"/>
+<path d="M110 90l180 100M290 90L110 190" stroke-dasharray="5 4"/>
+<rect x="185" y="70" width="30" height="40" stroke-width="2.5"/>
+<circle cx="200" cy="140" r="16"/><circle cx="200" cy="140" r="4"/>
+<g>
+<circle cx="125" cy="105" r="6"/><circle cx="275" cy="105" r="6"/><circle cx="125" cy="175" r="6"/><circle cx="275" cy="175" r="6"/>
+<circle cx="160" cy="105" r="6"/><circle cx="240" cy="175" r="6"/><circle cx="160" cy="175" r="6"/><circle cx="240" cy="105" r="6"/>
+</g>
+<g font-family="Inter, sans-serif" font-size="10" fill="currentColor" stroke="none"><text x="178" y="64">MATRIZ</text><text x="300" y="80">QUADRA</text><text x="10" y="54">RUA XV</text><text x="180" y="210">PRAÇA</text></g>
+</svg>

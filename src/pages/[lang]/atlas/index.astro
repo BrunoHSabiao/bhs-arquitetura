@@ -1,0 +1,146 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import MapView from '../../../components/MapView.astro';
+import Drawing from '../../../components/Drawing.astro';
+import { LANGS, useT, type Lang } from '../../../i18n/ui';
+import { verbetes, CATEGORIAS } from '../../../lib/content';
+import { img, localize, lurl, tx, fmtYear } from '../../../lib/util';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const vs = (await verbetes()).map((v) => ({ v, d: localize(v.data, lang) }));
+
+// Índices
+const byArchitect = new Map<string, typeof vs>();
+for (const x of vs) {
+  const k = x.v.data.categoria === 'arquitetos' ? x.d.titulo : x.v.data.autor;
+  if (k) byArchitect.set(k, [...(byArchitect.get(k) ?? []), x]);
+}
+const byPeriod = [...vs].sort((a, b) => a.v.data.periodo.inicio - b.v.data.periodo.inicio);
+const kw = new Map<string, typeof vs>();
+for (const x of vs) for (const k of x.v.data.palavras) kw.set(k, [...(kw.get(k) ?? []), x]);
+const keywords = [...kw.keys()].sort((a, b) => a.localeCompare(b, 'pt'));
+const points = vs.filter((x) => x.v.data.lugar).map((x) => ({ lat: x.v.data.lugar!.lat, lng: x.v.data.lugar!.lng, label: x.d.titulo, href: lurl(lang, `/atlas/${x.v.id}/`) }));
+
+// Dados para a comparação (JS no navegador)
+const cmp = Object.fromEntries(vs.map(({ v, d }) => [v.id, {
+  titulo: d.titulo, href: lurl(lang, `/atlas/${v.id}/`), categoria: t(`cat.${v.data.categoria}` as any),
+  periodo: `${fmtYear(v.data.periodo.inicio, lang)}${v.data.periodo.fim ? ' – ' + fmtYear(v.data.periodo.fim, lang) : ''}`,
+  lugar: v.data.lugar ? tx(v.data.lugar.nome, lang) : '—', autor: v.data.autor ?? '—',
+  original: v.data.original?.termo ?? '—', resumo: d.resumo, conexoes: v.data.conexoes.length,
+}]));
+const rows = [['a.category', 'categoria'], ['a.period', 'periodo'], ['a.idxPlace', 'lugar'], ['a.author', 'autor'], ['a.original', 'original'], ['a.connections', 'conexoes']] as const;
+---
+<Layout lang={lang} title={t('nav.atlas')}>
+  <div class="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
+    <h1 class="font-serif text-5xl md:text-7xl">{t('nav.atlas')}</h1>
+    <p class="mt-6 max-w-3xl font-serif text-2xl leading-snug text-muted">{t('a.intro')}</p>
+
+    <!-- Categorias -->
+    {CATEGORIAS.map((c) => {
+      const list = vs.filter((x) => x.v.data.categoria === c);
+      return (
+        <section class="mt-16" aria-labelledby={`cat-${c}`}>
+          <h2 id={`cat-${c}`} class="mb-6 flex items-baseline justify-between border-t border-line pt-5 font-serif text-3xl">
+            {t(`cat.${c}` as any)} <span class="text-sm text-muted">{list.length}</span>
+          </h2>
+          {list.length === 0 ? <p class="text-muted">{t('a.soon')}</p> : (
+            <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {list.map(({ v, d }) => (
+                <li class="group relative">
+                  <a href={lurl(lang, `/atlas/${v.id}/`)} class="block">
+                    <div class="aspect-[4/3] overflow-hidden bg-surface p-2 tt">
+                      {v.data.imagem
+                        ? <Picture src={img(v.data.imagem)} alt="" formats={['avif', 'webp']} widths={[500]} sizes="25vw" class="h-full w-full object-cover" />
+                        : v.data.desenho ? <Drawing name={v.data.desenho} label={d.titulo} class="h-full [&_svg]:h-full" /> : null}
+                    </div>
+                    <h3 class="mt-3 font-serif text-2xl group-hover:text-accent">{d.titulo}</h3>
+                    {v.data.original && <p class="font-serif italic text-muted">{v.data.original.termo}</p>}
+                  </a>
+                  <label class="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs text-muted">
+                    <input type="checkbox" data-cmp={v.id} class="accent-[var(--accent)]" /> {t('a.compare')}
+                  </label>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      );
+    })}
+
+    <!-- Comparação -->
+    <section id="comparar" class="mt-24 scroll-mt-24 border border-line p-6 tt" aria-labelledby="cmp-h" aria-live="polite">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="cmp-h" class="font-serif text-3xl">{t('a.compare')}</h2>
+        <button type="button" data-cmp-clear class="text-sm hover:text-accent">{t('a.clear')}</button>
+      </div>
+      <p data-cmp-hint class="mt-2 text-sm text-muted">{t('a.compareHint')}</p>
+      <div data-cmp-out class="mt-6 overflow-x-auto"></div>
+    </section>
+
+    <!-- Índices -->
+    <div class="mt-24 grid gap-16 lg:grid-cols-3">
+      <section aria-labelledby="idx-a">
+        <h2 id="idx-a" class="mb-4 border-t border-line pt-5 font-serif text-3xl">{t('a.idxArchitect')}</h2>
+        <dl class="space-y-3">
+          {[...byArchitect.entries()].sort().map(([k, xs]) => (
+            <div><dt class="font-medium">{k}</dt><dd class="text-sm">{xs.map((x, i) => <>{i > 0 && ', '}<a class="text-muted hover:text-accent" href={lurl(lang, `/atlas/${x.v.id}/`)}>{x.d.titulo}</a></>)}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <section aria-labelledby="idx-p">
+        <h2 id="idx-p" class="mb-4 border-t border-line pt-5 font-serif text-3xl">{t('a.idxPeriod')}</h2>
+        <ol class="space-y-2">
+          {byPeriod.map((x) => (
+            <li class="grid grid-cols-[7rem_1fr] gap-2 text-sm"><span class="text-accent">{fmtYear(x.v.data.periodo.inicio, lang)}</span>
+              <a class="hover:text-accent" href={lurl(lang, `/atlas/${x.v.id}/`)}>{x.d.titulo}</a></li>
+          ))}
+        </ol>
+      </section>
+      <section aria-labelledby="idx-k">
+        <h2 id="idx-k" class="mb-4 border-t border-line pt-5 font-serif text-3xl">{t('a.idxKeyword')}</h2>
+        <ul class="flex flex-wrap gap-2 text-sm">
+          {keywords.map((k) => (
+            <li><details class="border border-line px-2 py-1"><summary class="cursor-pointer">{k} <span class="text-muted">({kw.get(k)!.length})</span></summary>
+              <ul class="mt-1">{kw.get(k)!.map((x) => <li><a class="text-muted hover:text-accent" href={lurl(lang, `/atlas/${x.v.id}/`)}>{x.d.titulo}</a></li>)}</ul></details></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+    <section class="mt-16" aria-labelledby="idx-l">
+      <h2 id="idx-l" class="mb-6 border-t border-line pt-5 font-serif text-3xl">{t('a.idxPlace')}</h2>
+      <MapView label={t('a.idxPlace')} points={points} height="480px" />
+    </section>
+  </div>
+  <script type="application/json" id="cmp-data" set:html={JSON.stringify({ items: cmp, rows: rows.map(([k, f]) => [t(k), f]) })} />
+</Layout>
+
+<script>
+  const { items, rows } = JSON.parse(document.getElementById('cmp-data')!.textContent!);
+  const out = document.querySelector<HTMLElement>('[data-cmp-out]')!;
+  const hint = document.querySelector<HTMLElement>('[data-cmp-hint]')!;
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('[data-cmp]')];
+  const KEY = 'bhs-compare';
+  let sel: string[] = [];
+  try { sel = JSON.parse(localStorage.getItem(KEY) || '[]').filter((id: string) => items[id]); } catch {}
+  const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const draw = () => {
+    boxes.forEach((b) => { b.checked = sel.includes(b.dataset.cmp!); b.disabled = !b.checked && sel.length >= 3; });
+    try { localStorage.setItem(KEY, JSON.stringify(sel)); } catch {}
+    hint.hidden = sel.length >= 2;
+    if (sel.length < 2) { out.innerHTML = ''; return; }
+    const cols = sel.map((id) => items[id]);
+    out.innerHTML = `<table class="w-full min-w-[600px] text-left text-sm"><thead><tr><th class="w-40"></th>${cols.map((c: any) =>
+      `<th class="p-3 align-bottom font-serif text-2xl font-normal"><a class="hover:text-accent" href="${c.href}">${esc(c.titulo)}</a></th>`).join('')}</tr></thead><tbody>${
+      rows.map(([label, f]: [string, string]) => `<tr class="border-t border-line"><th scope="row" class="p-3 font-normal text-muted">${esc(label)}</th>${cols.map((c: any) => `<td class="p-3">${esc(c[f])}</td>`).join('')}</tr>`).join('')
+    }<tr class="border-t border-line"><th></th>${cols.map((c: any) => `<td class="p-3 font-serif text-base">${esc(c.resumo)}</td>`).join('')}</tr></tbody></table>`;
+  };
+  boxes.forEach((b) => b.addEventListener('change', () => {
+    const id = b.dataset.cmp!;
+    sel = b.checked ? [...new Set([...sel, id])].slice(0, 3) : sel.filter((x) => x !== id);
+    draw();
+  }));
+  document.querySelector('[data-cmp-clear]')!.addEventListener('click', () => { sel = []; draw(); });
+  draw();
+</script>

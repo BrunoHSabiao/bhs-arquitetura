@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Abóbada de biblioteca [EXEMPLO]",
+    "en": "Library vault [EXEMPLO]"
+  },
+  "imagem": "biblioteca-abobada",
+  "elemento": {
+    "pt": "Abóbada",
+    "en": "Vault"
+  },
+  "material": {
+    "pt": "Madeira",
+    "en": "Timber"
+  },
+  "periodo": {
+    "pt": "Séc. XX",
+    "en": "20th century"
+  },
+  "estilo": {
+    "pt": "Contemporâneo",
+    "en": "Contemporary"
+  },
+  "tecnica": {
+    "pt": "Carpintaria",
+    "en": "Carpentry"
+  },
+  "local": "—",
+  "ano": "s.d.",
+  "autor": "Autor desconhecido",
+  "fonte": "Unsplash (photo-1569511166187)"
+}

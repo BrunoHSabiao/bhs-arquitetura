@@ -1,0 +1,29 @@
+---
+// Mapa Leaflet + OpenStreetMap (grátis, sem chave). Pontos: [{lat,lng,label,href}]
+interface Props { points: { lat: number; lng: number; label: string; href?: string }[]; height?: string; zoom?: number; label: string }
+const { points, height = '360px', zoom, label } = Astro.props;
+---
+<div data-map={JSON.stringify(points)} data-zoom={zoom ?? ''} role="region" aria-label={label}
+  class="w-full border border-line" style={`height:${height}`}></div>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((el) => {
+    const pts = JSON.parse(el.dataset.map || '[]') as { lat: number; lng: number; label: string; href?: string }[];
+    if (!pts.length) return;
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#a4462b';
+    const group = L.featureGroup(pts.map((p) => {
+      const m = L.circleMarker([p.lat, p.lng], { radius: 7, color: accent, weight: 2, fillColor: accent, fillOpacity: 0.5 });
+      const a = document.createElement(p.href ? 'a' : 'span');
+      a.textContent = p.label; if (p.href) (a as HTMLAnchorElement).href = p.href;
+      return m.bindPopup(a).bindTooltip(p.label);
+    })).addTo(map);
+    if (pts.length === 1) map.setView([pts[0].lat, pts[0].lng], Number(el.dataset.zoom) || 14);
+    else map.fitBounds(group.getBounds(), { padding: [30, 30] });
+  });
+</script>

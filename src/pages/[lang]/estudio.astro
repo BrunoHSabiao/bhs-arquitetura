@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Figure from '../../components/Figure.astro';
+import { LANGS, useT, type Lang } from '../../i18n/ui';
+import { lurl } from '../../lib/util';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const en = lang !== 'pt-br';
+// [EXEMPLO] Textos do Estúdio: completos em PT-BR e EN; demais idiomas usam EN.
+const T = en ? {
+  lead: 'BHS is an architecture and urbanism practice founded in Mirassol, in the north-west of São Paulo State. We design houses, buildings and public spaces, and we keep a platform for teaching, cataloguing and preserving classical and traditional architecture.',
+  history: 'Founded in 2015 [EXEMPLO] by Bruno H. S., the practice began with houses for families in Mirassol and grew to include housing, commercial buildings and public spaces across the São José do Rio Preto region. In 2024 it launched the Atlas, the Library and the Archive as a public knowledge platform.',
+  philosophy: 'We believe that good buildings are made to last, to be repaired and to be loved. Tradition is not a style to imitate but a body of tested solutions — of climate, construction and civility — that we keep learning from.',
+  region: 'Mirassol and the São José do Rio Preto region are our laboratory: railway towns on a regular grid, hot summers and a strong tradition of brick and lime construction. Every project begins with walking the street.',
+} : {
+  lead: 'A BHS é um escritório de arquitetura e urbanismo fundado em Mirassol, no noroeste paulista. Projetamos casas, edifícios e espaços públicos e mantemos uma plataforma para ensinar, catalogar e preservar a arquitetura clássica e tradicional.',
+  history: 'Fundado em 2015 [EXEMPLO] por Bruno H. S., o escritório começou com casas para famílias de Mirassol e passou a incluir habitação, edifícios comerciais e espaços públicos em toda a região de São José do Rio Preto. Em 2024 lançou o Atlas, a Biblioteca e o Acervo como plataforma pública de conhecimento.',
+  philosophy: 'Acreditamos que bons edifícios são feitos para durar, ser consertados e ser amados. A tradição não é um estilo a imitar, mas um conjunto de soluções testadas — de clima, de construção e de civilidade — com o qual continuamos aprendendo.',
+  region: 'Mirassol e a região de São José do Rio Preto são o nosso laboratório: cidades ferroviárias em tabuleiro regular, verões quentes e forte tradição de construção em tijolo e cal. Todo projeto começa caminhando pela rua.',
+};
+const team = [
+  ['Bruno H. S. [EXEMPLO]', en ? 'Founding architect' : 'Arquiteto fundador'],
+  ['Ana Lima [EXEMPLO]', en ? 'Architect, interiors' : 'Arquiteta, interiores'],
+  ['Carlos Menezes [EXEMPLO]', en ? 'Urbanist' : 'Urbanista'],
+  ['Júlia Prado [EXEMPLO]', en ? 'Architect, research' : 'Arquiteta, pesquisa'],
+];
+const awards = ['2025 — Prêmio IAB-SP Interior [EXEMPLO]', '2023 — Menção honrosa, Concurso Praças Paulistas [EXEMPLO]'];
+const pubs = ['Revista Projeto, n.º 000, 2025 [EXEMPLO]', 'Anuário de Arquitetura Tradicional, 2024 [EXEMPLO]'];
+const cv = [
+  ['2026', en ? 'Renewal of Praça da Matriz, Mirassol' : 'Requalificação da Praça da Matriz, Mirassol'],
+  ['2025', en ? 'Garden House, Mirassol' : 'Casa do Jardim, Mirassol'],
+  ['2024', en ? 'Atlas, Library and Archive launched' : 'Lançamento do Atlas, da Biblioteca e do Acervo'],
+  ['2023', en ? 'Ipês Building, São José do Rio Preto' : 'Edifício Ipês, São José do Rio Preto'],
+  ['2015', en ? 'Practice founded in Mirassol' : 'Fundação do escritório em Mirassol'],
+];
+---
+<Layout lang={lang} title={t('nav.studio')} ptOnly={false}>
+  <div class="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
+    <h1 class="font-serif text-5xl md:text-7xl">{t('nav.studio')}</h1>
+    <p class="mt-8 max-w-4xl font-serif text-2xl leading-snug md:text-3xl">{T.lead}</p>
+    <Figure class="mt-16" name="urbanismo-3" alt={en ? 'Architect drawing at a table' : 'Arquiteto desenhando à mesa'} ratio="21/9" sizes="100vw"
+      caption="Desenho no estúdio [EXEMPLO], BHS Arquitetura, Mirassol, 2025. Unsplash (photo-1503387762)." figLabel={t('fig')} />
+    <div class="mt-20 grid gap-16 lg:grid-cols-3">
+      <section><h2 class="eyebrow mb-4">{t('s.history')}</h2><p class="font-serif text-xl leading-relaxed">{T.history}</p></section>
+      <section><h2 class="eyebrow mb-4">{t('s.philosophy')}</h2><p class="font-serif text-xl leading-relaxed">{T.philosophy}</p></section>
+      <section><h2 class="eyebrow mb-4">{t('s.region')}</h2><p class="font-serif text-xl leading-relaxed">{T.region}</p></section>
+    </div>
+    <section class="mt-24" aria-labelledby="eq">
+      <h2 id="eq" class="mb-8 border-t border-line pt-6 font-serif text-4xl">{t('s.team')}</h2>
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {team.map(([n, r]) => <li><p class="font-serif text-2xl">{n}</p><p class="text-sm text-muted">{r}</p></li>)}
+      </ul>
+    </section>
+    <div class="mt-24 grid gap-16 lg:grid-cols-3">
+      <section><h2 class="mb-6 border-t border-line pt-6 font-serif text-3xl">{t('s.awards')}</h2><ul class="space-y-2">{awards.map((a) => <li>{a}</li>)}</ul></section>
+      <section><h2 class="mb-6 border-t border-line pt-6 font-serif text-3xl">{t('s.publications')}</h2><ul class="space-y-2">{pubs.map((a) => <li>{a}</li>)}</ul></section>
+      <section><h2 class="mb-6 border-t border-line pt-6 font-serif text-3xl">{t('s.cv')}</h2>
+        <ol class="space-y-2">{cv.map(([y, x]) => <li class="grid grid-cols-[4rem_1fr]"><span class="text-accent">{y}</span><span>{x}</span></li>)}</ol>
+      </section>
+    </div>
+    <p class="mt-20"><a class="text-sm hover:text-accent" href={lurl(lang, '/missao/')}>{t('nav.mission')} →</a></p>
+  </div>
+</Layout>

@@ -1,0 +1,152 @@
+---
+// HOME — ordem: hero, projetos recentes, verbete do dia + contadores, eventos,
+// acervo, jornal, missão (newsletter e rodapé vêm do Layout).
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import EventItem from '../../components/EventItem.astro';
+import Pillars from '../../components/Pillars.astro';
+import Drawing from '../../components/Drawing.astro';
+import { LANGS, useT, type Lang } from '../../i18n/ui';
+import { projetos, verbetes, artigos, eventos, dayIndex } from '../../lib/content';
+import { img, localize, lurl, fmtNum, tx, fmtDate, fmtYear } from '../../lib/util';
+
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+
+const ps = await projetos();
+const hero = ps.find((p) => p.data.destaque) ?? ps[0];
+const heroD = localize(hero.data, lang);
+const recent = ps.filter((p) => p.id !== hero.id).slice(0, 3);
+const vs = await verbetes();
+const today = dayIndex(vs.length);
+const evs = (await eventos()).slice(0, 3);
+const docs = (await getCollection('acervo')).slice(0, 3);
+const arts = (await artigos()).slice(0, 3);
+const bib = await getCollection('biblioteca');
+const area = ps.reduce((s, p) => s + p.data.area, 0);
+const counters = [
+  [ps.length, t('home.cProjects')], [vs.length, t('home.cEntries')], [bib.length, t('home.cImages')],
+  [docs.length, t('home.cDocs')], [area, t('home.cArea')],
+] as const;
+---
+<Layout lang={lang} title="Início" home image={img(hero.data.capa).src}>
+  <!-- 1. Hero -->
+  <section class="relative -mt-16 h-[100svh] min-h-[560px] overflow-hidden" aria-label={heroD.titulo}>
+    <Picture src={img(hero.data.capa)} alt={heroD.titulo} formats={['avif', 'webp']} widths={[800, 1200, 1800]} sizes="100vw"
+      loading="eager" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20"></div>
+    <div class="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-4 pb-14 text-white md:px-8 md:pb-20">
+      <h1 class="max-w-4xl font-serif text-4xl leading-[1.08] md:text-6xl lg:text-7xl">{t('home.manifesto')}</h1>
+      <p class="mt-6 text-sm">
+        <a href={lurl(lang, `/projetos/${hero.id}/`)} class="border-b border-white/60 pb-0.5 hover:border-white">{heroD.titulo} — {t('home.viewProject')} →</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-[1600px] space-y-28 px-4 py-24 md:px-8">
+    <!-- 2. Projetos recentes -->
+    <section aria-labelledby="h-recent">
+      <SectionHead id="h-recent" title={t('home.recent')} href={lurl(lang, '/projetos/')} more={t('home.seeAll')} />
+      <div class="grid gap-10 md:grid-cols-3">
+        {recent.map((p) => <ProjectCard p={p} lang={lang} />)}
+      </div>
+    </section>
+
+    <!-- 3. Verbete do dia + contadores -->
+    <section class="grid gap-16 lg:grid-cols-[1.2fr_1fr]" aria-labelledby="h-day">
+      <div>
+        <SectionHead id="h-day" title={t('home.entryOfDay')} href={lurl(lang, '/atlas/')} more={t('nav.atlas')} />
+        {vs.map((v, i) => {
+          const d = localize(v.data, lang);
+          return (
+            <article data-day-item={i} hidden={i !== today} class="grid gap-6 sm:grid-cols-[200px_1fr]">
+              <div class="aspect-square overflow-hidden bg-surface p-3">
+                {v.data.imagem
+                  ? <Picture src={img(v.data.imagem)} alt={tx(v.data.legenda, lang) || d.titulo} formats={['avif', 'webp']} widths={[400]} sizes="200px" class="h-full w-full object-cover" />
+                  : v.data.desenho ? <Drawing name={v.data.desenho} label={d.titulo} class="h-full" /> : null}
+              </div>
+              <div>
+                <p class="eyebrow">{t(`cat.${v.data.categoria}` as any)} · {fmtYear(v.data.periodo.inicio, lang)}</p>
+                <h3 class="mt-2 font-serif text-4xl"><a class="hover:text-accent" href={lurl(lang, `/atlas/${v.id}/`)}>{d.titulo}</a></h3>
+                {v.data.original && <p class="mt-1 font-serif italic text-muted">{v.data.original.termo}</p>}
+                <p class="mt-4 font-serif text-lg leading-relaxed">{d.resumo}</p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div>
+        <SectionHead title={t('home.counters')} />
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-10">
+          {counters.map(([n, l]) => (
+            <div class="flex flex-col-reverse"><dt class="mt-2 text-sm text-muted">{l}</dt><dd class="bignum">{fmtNum(n, lang)}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- 4. Próximos cursos e eventos -->
+    <section aria-labelledby="h-ev">
+      <SectionHead id="h-ev" title={t('home.upcoming')} href={lurl(lang, '/aprender/')} more={t('l.calendar')} />
+      <ul class="grid gap-x-10 md:grid-cols-3">{evs.map((e) => <EventItem e={e} lang={lang} />)}</ul>
+    </section>
+
+    <!-- 5. Do acervo -->
+    <section aria-labelledby="h-ac">
+      <SectionHead id="h-ac" title={t('home.fromArchive')} href={lurl(lang, '/acervo/')} more={t('nav.archive')} />
+      <div class="grid gap-10 md:grid-cols-3">
+        {docs.map((doc) => {
+          const d = localize(doc.data, lang); const pg = doc.data.paginas[0];
+          return (
+            <a href={lurl(lang, `/acervo/${doc.id}/`)} class="group block">
+              <div class="aspect-[3/4] overflow-hidden border border-line bg-surface p-6 tt">
+                {pg.imagem
+                  ? <Picture src={img(pg.imagem)} alt={tx(pg.legenda, lang)} formats={['avif', 'webp']} widths={[600]} sizes="33vw" class="h-full w-full object-cover" />
+                  : <Drawing name={pg.desenho!} label={tx(pg.legenda, lang)} class="h-full" />}
+              </div>
+              <p class="eyebrow mt-3">{doc.data.autor} · {doc.data.cidade}, {doc.data.ano}</p>
+              <h3 class="font-serif text-xl group-hover:text-accent">{d.titulo}</h3>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 6. Jornal -->
+    <section aria-labelledby="h-j">
+      <SectionHead id="h-j" title={t('home.latest')} href={lurl(lang, '/jornal/')} more={t('nav.journal')} />
+      <div class="grid gap-10 md:grid-cols-3">
+        {arts.map((a) => {
+          const d = localize(a.data, lang);
+          return (
+            <a href={lurl(lang, `/jornal/${a.id}/`)} class="group block">
+              <div class="aspect-[3/2] overflow-hidden bg-surface">
+                <Picture src={img(a.data.capa)} alt="" formats={['avif', 'webp']} widths={[600, 900]} sizes="33vw" class="h-full w-full object-cover" />
+              </div>
+              <p class="eyebrow mt-3">{t(`j.${a.data.tipo}` as any)} · <time datetime={a.data.data.toISOString()}>{fmtDate(a.data.data, lang)}</time></p>
+              <h3 class="font-serif text-2xl leading-snug group-hover:text-accent">{d.titulo}</h3>
+              <p class="mt-2 text-sm text-muted">{d.resumo}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 7. Missão -->
+    <Pillars lang={lang} />
+  </div>
+
+  <script>
+    // Verbete do dia: escolhe pelo dia do ano no navegador (muda todo dia sem novo build)
+    const items = document.querySelectorAll<HTMLElement>('[data-day-item]');
+    if (items.length) {
+      const d = new Date();
+      const i = Math.floor((+d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5) % items.length;
+      items.forEach((el) => (el.hidden = Number(el.dataset.dayItem) !== i));
+    }
+  </script>
+</Layout>

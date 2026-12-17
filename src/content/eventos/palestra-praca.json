@@ -1,0 +1,7 @@
+{
+  "titulo": { "pt": "Palestra: A praça e a cidade do interior paulista [EXEMPLO]", "en": "Lecture: The square and the towns of inland São Paulo [EXEMPLO]", "es": "Conferencia: La plaza y la ciudad del interior paulista [EXEMPLO]", "it": "Conferenza: La piazza e la città dell'entroterra paulista [EXEMPLO]", "fr": "Conférence : La place et la ville de l'intérieur pauliste [EXEMPLO]", "el": "Διάλεξη: Η πλατεία και η πόλη της ενδοχώρας του Σάο Πάολο [EXEMPLO]" },
+  "tipo": "palestra",
+  "inicio": "2027-02-10T19:30:00-03:00",
+  "local": { "pt": "Biblioteca Municipal de Mirassol", "en": "Mirassol Municipal Library" },
+  "descricao": { "pt": "Como as praças de matriz organizaram as cidades fundadas ao longo da ferrovia no noroeste paulista.", "en": "How church squares organised the towns founded along the railway in north-western São Paulo State." }
+}

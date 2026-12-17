@@ -1,0 +1,191 @@
+---
+// PÁGINA DE PROJETO: galeria em tela cheia, memorial, desenhos, ficha técnica,
+// vídeo, verbetes relacionados do Atlas e mapa.
+import { getCollection, render } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import Drawing from '../../../components/Drawing.astro';
+import MapView from '../../../components/MapView.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { LANGS, useT, type Lang } from '../../../i18n/ui';
+import { img, localize, lurl, fmtNum, tx } from '../../../lib/util';
+import { projetos } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const ps = await getCollection('projetos');
+  return LANGS.flatMap((lang) => ps.map((p) => ({ params: { lang, slug: p.id }, props: { p } })));
+}
+const { p } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const d = localize(p.data, lang);
+const { Content } = await render(p);
+const atlas = (await getCollection('atlas')).filter((v) => p.data.atlas.includes(v.id));
+const others = (await projetos()).filter((x) => x.id !== p.id).slice(0, 3);
+const big = await Promise.all(p.data.fotos.map((f) => getImage({ src: img(f.imagem), width: 2000, format: 'webp' })));
+const caption = (f: (typeof p.data.fotos)[number]) => `${tx(f.legenda, lang)}. ${f.credito}.`;
+const isExampleVideo = !p.data.video || p.data.video.includes('EXEMPLO');
+
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.titulo, abstract: d.resumo,
+  dateCreated: String(p.data.ano), creator: { '@type': 'Organization', name: 'BHS Arquitetura e Urbanismo' },
+  locationCreated: { '@type': 'Place', name: `${p.data.cidade}, ${p.data.uf}` }, inLanguage: d.translated ? lang : 'pt-BR',
+  image: new URL(img(p.data.capa).src, Astro.site).href,
+};
+---
+<Layout lang={lang} title={d.titulo} description={d.resumo} jsonld={ld} ptOnly={!d.translated} image={img(p.data.capa).src}>
+  <article>
+    <!-- Capa -->
+    <div class="relative h-[78svh] min-h-[420px] overflow-hidden bg-surface">
+      <Picture src={img(p.data.capa)} alt={tx(p.data.fotos[0].legenda, lang)} formats={['avif', 'webp']} widths={[800, 1200, 1800]} sizes="100vw"
+        loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
+    </div>
+
+    <div class="mx-auto max-w-[1600px] px-4 md:px-8">
+      <header class="grid gap-8 py-14 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <p class="eyebrow"><a class="hover:text-accent" href={lurl(lang, '/projetos/')}>{t('nav.projects')}</a> ·
+            {p.data.tipologia.map((k, i) => <>{i > 0 && ', '}<a class="hover:text-accent" href={lurl(lang, `/projetos/tipo/${k}/`)}>{t(`typ.${k}` as any)}</a></>)}
+          </p>
+          <h1 class="mt-3 font-serif text-5xl leading-[1.05] md:text-7xl">{d.titulo}</h1>
+          <p class="mt-6 max-w-2xl font-serif text-2xl leading-snug text-muted">{d.resumo}</p>
+        </div>
+        <dl class="grid grid-cols-2 content-end gap-x-6 gap-y-4 text-sm">
+          <div><dt class="eyebrow">{t('p.city')}</dt><dd>{p.data.cidade} – {p.data.uf}</dd></div>
+          <div><dt class="eyebrow">{t('p.area')}</dt><dd>{fmtNum(p.data.area, lang)} m²</dd></div>
+          <div><dt class="eyebrow">{t('p.year')}</dt><dd>{p.data.ano}</dd></div>
+          {p.data.status && <div><dt class="eyebrow">{t('p.status')}</dt><dd>{tx(p.data.status, lang)}</dd></div>}
+        </dl>
+      </header>
+
+      <!-- Memorial + Ficha técnica -->
+      <div class="grid gap-16 border-t border-line pt-14 lg:grid-cols-[2fr_1fr]">
+        <section aria-labelledby="memorial">
+          <h2 id="memorial" class="eyebrow mb-6">{t('p.memorial')}</h2>
+          <div class="prose-bhs" lang={d.translated ? undefined : 'pt-BR'}>
+            {d.corpoHtml ? <Fragment set:html={d.corpoHtml} /> : <Content />}
+          </div>
+        </section>
+        <aside aria-labelledby="ficha" class="lg:sticky lg:top-24 lg:self-start">
+          <h2 id="ficha" class="eyebrow mb-6">{t('p.datasheet')}</h2>
+          <dl class="divide-y divide-line border-y border-line text-sm">
+            <div class="grid grid-cols-[8rem_1fr] gap-3 py-3"><dt class="text-muted">{t('p.location')}</dt><dd>{p.data.cidade} – {p.data.uf}, Brasil</dd></div>
+            <div class="grid grid-cols-[8rem_1fr] gap-3 py-3"><dt class="text-muted">{t('p.area')}</dt><dd>{fmtNum(p.data.area, lang)} m²</dd></div>
+            <div class="grid grid-cols-[8rem_1fr] gap-3 py-3"><dt class="text-muted">{t('p.year')}</dt><dd>{p.data.ano}</dd></div>
+            {p.data.equipe.length > 0 && <div class="grid grid-cols-[8rem_1fr] gap-3 py-3"><dt class="text-muted">{t('p.team')}</dt><dd>{p.data.equipe.join('; ')}</dd></div>}
+            {p.data.fotografo && <div class="grid grid-cols-[8rem_1fr] gap-3 py-3"><dt class="text-muted">{t('p.photographer')}</dt><dd>{p.data.fotografo}</dd></div>}
+            {p.data.fornecedores.length > 0 && <div class="grid grid-cols-[8rem_1fr] gap-3 py-3"><dt class="text-muted">{t('p.suppliers')}</dt><dd>{p.data.fornecedores.join('; ')}</dd></div>}
+            {p.data.materiais.length > 0 && <div class="grid grid-cols-[8rem_1fr] gap-3 py-3"><dt class="text-muted">{t('p.materials')}</dt><dd>{p.data.materiais.map((m) => tx(m, lang)).join('; ')}</dd></div>}
+          </dl>
+        </aside>
+      </div>
+
+      <!-- Galeria -->
+      <section aria-labelledby="galeria" class="mt-24">
+        <h2 id="galeria" class="eyebrow mb-6">{t('p.gallery')} · {p.data.fotos.length} {t('p.photos')}</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          {p.data.fotos.map((f, i) => (
+            <figure class={i === 0 ? 'md:col-span-2' : ''}>
+              <button type="button" class="group block w-full cursor-zoom-in overflow-hidden bg-surface" data-lb-open={i} aria-label={`${t('p.fullscreen')}: ${tx(f.legenda, lang)}`}>
+                <Picture src={img(f.imagem)} alt={tx(f.legenda, lang)} formats={['avif', 'webp']} widths={[600, 1000, 1600]}
+                  sizes={i === 0 ? '100vw' : '(min-width: 768px) 50vw, 100vw'} class={`w-full object-cover transition duration-700 group-hover:scale-[1.01] ${i === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'}`} />
+              </button>
+              <figcaption class="mt-2 text-xs text-muted">{t('fig')} {i + 1} — {caption(f)}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <!-- Plantas, cortes e detalhes -->
+      {p.data.desenhos.length > 0 && (
+        <section aria-labelledby="desenhos" class="mt-24">
+          <h2 id="desenhos" class="eyebrow mb-6">{t('p.drawings')}</h2>
+          <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {p.data.desenhos.map((dw, i) => (
+              <figure>
+                <div class="border border-line bg-bg p-6 tt"><Drawing name={dw.desenho} label={tx(dw.legenda, lang)} /></div>
+                <figcaption class="mt-2 text-xs text-muted">{t('fig')} {p.data.fotos.length + i + 1} — {tx(dw.legenda, lang)}. [EXEMPLO]</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Vídeo -->
+      {p.data.video && (
+        <section aria-labelledby="video" class="mt-24">
+          <h2 id="video" class="eyebrow mb-6">{t('p.video')}</h2>
+          {isExampleVideo
+            ? <div class="flex aspect-video items-center justify-center border border-dashed border-line text-muted">▶ {t('p.video')} [EXEMPLO]</div>
+            : <div class="aspect-video"><iframe src={p.data.video} title={`${t('p.video')}: ${d.titulo}`} class="h-full w-full" loading="lazy" allowfullscreen allow="fullscreen; picture-in-picture"></iframe></div>}
+        </section>
+      )}
+
+      <!-- Atlas + mapa -->
+      <div class="mt-24 grid gap-16 lg:grid-cols-2">
+        {atlas.length > 0 && (
+          <section aria-labelledby="rel">
+            <h2 id="rel" class="eyebrow mb-6">{t('p.related')}</h2>
+            <ul class="divide-y divide-line border-y border-line">
+              {atlas.map((v) => { const vd = localize(v.data, lang); return (
+                <li><a class="flex items-baseline justify-between gap-4 py-4 hover:text-accent" href={lurl(lang, `/atlas/${v.id}/`)}>
+                  <span class="font-serif text-2xl">{vd.titulo}</span><span class="eyebrow">{t(`cat.${v.data.categoria}` as any)}</span></a></li>
+              ); })}
+            </ul>
+          </section>
+        )}
+        {p.data.lugar && (
+          <section aria-labelledby="mapa">
+            <h2 id="mapa" class="eyebrow mb-6">{t('a.map')}</h2>
+            <MapView label={`${t('a.map')}: ${d.titulo}`} points={[{ ...p.data.lugar, label: d.titulo }]} />
+          </section>
+        )}
+      </div>
+
+      <section class="mt-28" aria-labelledby="outros">
+        <div class="mb-8 flex items-baseline justify-between border-t border-line pt-6">
+          <h2 id="outros" class="font-serif text-3xl">{t('nav.projects')}</h2>
+          <a href={lurl(lang, '/projetos/')} class="text-sm hover:text-accent">{t('p.back')} →</a>
+        </div>
+        <div class="grid gap-10 md:grid-cols-3">{others.map((x) => <ProjectCard p={x} lang={lang} />)}</div>
+      </section>
+    </div>
+  </article>
+
+  <!-- Galeria em tela cheia -->
+  <dialog id="lightbox" class="m-0 h-full max-h-none w-full max-w-none bg-black/95 p-0 text-white backdrop:bg-black" aria-label={t('p.gallery')}>
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between p-4 text-sm">
+        <span data-lb-count></span>
+        <button type="button" data-lb-close class="rounded-full px-3 py-1 hover:bg-white/10">{t('nav.close')} ✕</button>
+      </div>
+      <div class="relative flex flex-1 items-center justify-center overflow-hidden px-4">
+        <img data-lb-img alt="" class="max-h-full max-w-full object-contain" />
+        <button type="button" data-lb-prev class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-4 py-3 hover:bg-white/10" aria-label={t('p.prev')}>←</button>
+        <button type="button" data-lb-next class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-4 py-3 hover:bg-white/10" aria-label={t('p.next')}>→</button>
+      </div>
+      <p data-lb-cap class="p-4 text-center text-xs text-white/70"></p>
+    </div>
+  </dialog>
+  <script type="application/json" id="lb-data" set:html={JSON.stringify(p.data.fotos.map((f, i) => ({ src: big[i].src, alt: tx(f.legenda, lang), cap: `${t('fig')} ${i + 1} — ${caption(f)}` })))} />
+</Layout>
+
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const data = JSON.parse(document.getElementById('lb-data')?.textContent || '[]') as { src: string; alt: string; cap: string }[];
+  if (dlg && data.length) {
+    const im = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
+    const cnt = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+    let i = 0; let opener: HTMLElement | null = null;
+    const show = (n: number) => { i = (n + data.length) % data.length; im.src = data[i].src; im.alt = data[i].alt; cap.textContent = data[i].cap; cnt.textContent = `${i + 1} / ${data.length}`; };
+    document.querySelectorAll<HTMLElement>('[data-lb-open]').forEach((b) => b.addEventListener('click', () => { opener = b; show(Number(b.dataset.lbOpen)); dlg.showModal(); }));
+    dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    dlg.addEventListener('close', () => opener?.focus());
+    let x0 = 0; dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX));
+    dlg.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
+  }
+</script>

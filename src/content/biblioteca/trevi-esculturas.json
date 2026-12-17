@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Nicho central e estátuas [EXEMPLO]",
+    "en": "Central niche and statues [EXEMPLO]"
+  },
+  "imagem": "trevi",
+  "elemento": {
+    "pt": "Escultura",
+    "en": "Sculpture"
+  },
+  "material": {
+    "pt": "Travertino",
+    "en": "Travertine"
+  },
+  "periodo": {
+    "pt": "Moderno (séc. XVIII)",
+    "en": "Early modern (18th c.)"
+  },
+  "estilo": {
+    "pt": "Barroco",
+    "en": "Baroque"
+  },
+  "tecnica": {
+    "pt": "Talha",
+    "en": "Carving"
+  },
+  "local": "Roma",
+  "ano": "1732–1762",
+  "autor": "Nicola Salvi",
+  "fonte": "Unsplash (photo-1525874684015)"
+}

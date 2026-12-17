@@ -1,0 +1,25 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { LANGS, useT, type Lang } from '../../../i18n/ui';
+import { projetos, TIPOLOGIAS } from '../../../lib/content';
+import { lurl } from '../../../lib/util';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const ps = await projetos();
+---
+<Layout lang={lang} title={t('nav.projects')}>
+  <div class="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
+    <h1 class="font-serif text-5xl md:text-7xl">{t('nav.projects')}</h1>
+    <nav aria-label={t('p.typology')} class="mt-8 flex flex-wrap gap-2 text-sm">
+      <span class="border border-fg bg-fg px-3 py-1 text-bg" aria-current="page">{t('nav.all')}</span>
+      {TIPOLOGIAS.map((k) => (
+        <a class="border border-line px-3 py-1 hover:border-accent hover:text-accent" href={k === 'filmes' ? lurl(lang, '/filmes/') : lurl(lang, `/projetos/tipo/${k}/`)}>{t(`typ.${k}` as any)}</a>
+      ))}
+    </nav>
+    <div class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+      {ps.map((p, i) => <ProjectCard p={p} lang={lang} eager={i < 3} />)}
+    </div>
+  </div>
+</Layout>

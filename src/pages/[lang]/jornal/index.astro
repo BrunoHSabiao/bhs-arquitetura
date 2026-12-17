@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import { LANGS, LANG_META, useT, type Lang } from '../../../i18n/ui';
+import { artigos } from '../../../lib/content';
+import { img, localize, lurl, tx, fmtDate, readingTime } from '../../../lib/util';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const arts = await artigos();
+const eds = (await getCollection('edicoes')).sort((a, b) => b.data.numero - a.data.numero);
+const card = (a: (typeof arts)[number]) => {
+  const d = localize(a.data, lang);
+  return { a, d, min: readingTime(d.corpoHtml ?? a.body ?? '') };
+};
+---
+<Layout lang={lang} title={t('nav.journal')}>
+  <div class="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
+    <h1 class="font-serif text-5xl md:text-7xl">{t('nav.journal')}</h1>
+    <p class="mt-6 max-w-3xl font-serif text-2xl leading-snug text-muted">{t('j.intro')}</p>
+    <div class="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
+      {arts.map(card).map(({ a, d, min }, i) => (
+        <article class={i === 0 ? 'md:col-span-2 grid gap-8 md:grid-cols-2' : ''}>
+          <a href={lurl(lang, `/jornal/${a.id}/`)} class="block overflow-hidden bg-surface">
+            <Picture src={img(a.data.capa)} alt="" formats={['avif', 'webp']} widths={[600, 1000, 1400]} sizes={i === 0 ? '50vw' : '50vw'} class="aspect-[3/2] w-full object-cover" />
+          </a>
+          <div class={i === 0 ? 'self-center' : 'mt-4'}>
+            <p class="eyebrow">{t(`j.${a.data.tipo}` as any)} · <time datetime={a.data.data.toISOString()}>{fmtDate(a.data.data, lang)}</time> · {min} {t('j.minutes')}</p>
+            <h2 class={`mt-2 font-serif leading-tight ${i === 0 ? 'text-5xl' : 'text-3xl'}`}><a class="hover:text-accent" href={lurl(lang, `/jornal/${a.id}/`)}>{d.titulo}</a></h2>
+            <p class="mt-3 text-muted">{d.resumo}</p>
+            <p class="mt-3 text-xs text-muted">{t('lang.available')}: {d.langs.map((l) => LANG_META[l].label).join(' · ')}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <section class="mt-28" aria-labelledby="eds">
+      <h2 id="eds" class="mb-8 border-t border-line pt-5 font-serif text-4xl">{t('j.issues')}</h2>
+      <div class="grid gap-10 md:grid-cols-2">
+        {eds.map((e) => {
+          const list = arts.filter((a) => a.data.edicao === e.id);
+          return (
+            <article class="grid grid-cols-[2fr_3fr] gap-6 border border-line p-5 tt">
+              <div class="relative aspect-[3/4] overflow-hidden bg-surface">
+                <Picture src={img(e.data.capa)} alt="" formats={['avif', 'webp']} widths={[400, 700]} sizes="20vw" class="h-full w-full object-cover" />
+                <span class="absolute left-3 top-3 bg-bg px-2 py-1 font-serif text-lg">{t('j.issue')} {String(e.data.numero).padStart(2, '0')}</span>
+              </div>
+              <div>
+                <h3 class="font-serif text-3xl">{tx(e.data.titulo, lang)}</h3>
+                <p class="mt-2 text-sm text-muted">{tx(e.data.descricao, lang)}</p>
+                <ol class="mt-4 space-y-2 text-sm">{list.map((a) => <li><a class="hover:text-accent" href={lurl(lang, `/jornal/${a.id}/`)}>{localize(a.data, lang).titulo}</a></li>)}</ol>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</Layout>

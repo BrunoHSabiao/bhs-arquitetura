@@ -1,0 +1,23 @@
+---
+// Página 404 personalizada (o GitHub Pages usa o arquivo 404.html gerado)
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { useT } from '../i18n/ui';
+import { lurl } from '../lib/util';
+const t = useT('pt-br');
+const te = useT('en');
+---
+<Layout lang="pt-br" title={t('nf.title')}>
+  <div class="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-start justify-center px-4 py-24">
+    <Logo withText={false} class="text-accent" />
+    <p class="bignum mt-8">404</p>
+    <h1 class="mt-4 font-serif text-5xl">{t('nf.title')}</h1>
+    <p class="mt-2 font-serif text-2xl italic text-muted" lang="en">{te('nf.title')}</p>
+    <p class="mt-6 text-lg">{t('nf.text')}</p>
+    <div class="mt-8 flex flex-wrap gap-3 text-sm">
+      <a class="bg-fg px-5 py-2.5 text-bg hover:bg-accent hover:text-accent-fg" href={lurl('pt-br')}>{t('nf.home')}</a>
+      <a class="border border-line px-5 py-2.5 hover:border-accent" href={lurl('pt-br', '/busca/')}>{t('nav.search')}</a>
+      <a class="border border-line px-5 py-2.5 hover:border-accent" href={lurl('en')} lang="en">{te('nf.home')}</a>
+    </div>
+  </div>
+</Layout>

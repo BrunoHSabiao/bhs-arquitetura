@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Colunata e cúpula de São Pedro [EXEMPLO]",
+    "en": "Colonnade and dome of St Peter’s [EXEMPLO]"
+  },
+  "imagem": "sao-pedro",
+  "elemento": {
+    "pt": "Coluna",
+    "en": "Column"
+  },
+  "material": {
+    "pt": "Travertino",
+    "en": "Travertine"
+  },
+  "periodo": {
+    "pt": "Moderno (séc. XVII)",
+    "en": "Early modern (17th c.)"
+  },
+  "estilo": {
+    "pt": "Barroco",
+    "en": "Baroque"
+  },
+  "tecnica": {
+    "pt": "Cantaria",
+    "en": "Ashlar masonry"
+  },
+  "local": "Vaticano",
+  "ano": "1656–1667",
+  "autor": "G. L. Bernini",
+  "fonte": "Unsplash (photo-1531572753322)"
+}

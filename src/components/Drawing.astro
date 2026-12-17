@@ -1,0 +1,10 @@
+---
+// Desenho em linha (SVG em src/assets/desenhos). Usa currentColor: troca de cor com o tema.
+interface Props { name: string; label?: string; class?: string }
+const { name, label = '', class: cls = '' } = Astro.props;
+const all = import.meta.glob<string>('/src/assets/desenhos/*.svg', { query: '?raw', import: 'default', eager: true });
+const key = Object.keys(all).find((k) => k.endsWith(`/${name}.svg`));
+if (!key) throw new Error(`Desenho não encontrado: ${name}`);
+const svg = all[key].replace('<svg ', `<svg aria-label="${label.replace(/"/g, '&quot;')}" class="h-auto w-full" `);
+---
+<div class={`text-fg ${cls}`} set:html={svg} />

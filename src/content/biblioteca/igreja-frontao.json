@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Frontão e torre de igreja [EXEMPLO]",
+    "en": "Church pediment and tower [EXEMPLO]"
+  },
+  "imagem": "igreja",
+  "elemento": {
+    "pt": "Frontão",
+    "en": "Pediment"
+  },
+  "material": {
+    "pt": "Madeira",
+    "en": "Timber"
+  },
+  "periodo": {
+    "pt": "Séc. XIX",
+    "en": "19th century"
+  },
+  "estilo": {
+    "pt": "Neogótico",
+    "en": "Gothic Revival"
+  },
+  "tecnica": {
+    "pt": "Carpintaria",
+    "en": "Carpentry"
+  },
+  "local": "—",
+  "ano": "s.d.",
+  "autor": "Autor desconhecido",
+  "fonte": "Unsplash (photo-1548625149)"
+}

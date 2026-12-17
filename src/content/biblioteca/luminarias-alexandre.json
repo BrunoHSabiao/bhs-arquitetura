@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Candelabros da Ponte Alexandre III [EXEMPLO]",
+    "en": "Candelabra of the Pont Alexandre III [EXEMPLO]"
+  },
+  "imagem": "pont-alexandre",
+  "elemento": {
+    "pt": "Ornamento",
+    "en": "Ornament"
+  },
+  "material": {
+    "pt": "Bronze",
+    "en": "Bronze"
+  },
+  "periodo": {
+    "pt": "Séc. XIX",
+    "en": "19th century"
+  },
+  "estilo": {
+    "pt": "Belas-Artes",
+    "en": "Beaux-Arts"
+  },
+  "tecnica": {
+    "pt": "Fundição",
+    "en": "Casting"
+  },
+  "local": "Paris",
+  "ano": "1896–1900",
+  "autor": "Cassien-Bernard e Cousin",
+  "fonte": "Unsplash (photo-1499856871958)"
+}

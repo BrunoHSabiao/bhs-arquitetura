@@ -1,0 +1,25 @@
+---
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; heading?: boolean }
+const { lang, heading = true } = Astro.props;
+const t = useT(lang);
+const P = [
+  ['m.educacao', 'm.educacaoTxt'], ['m.pesquisa', 'm.pesquisaTxt'], ['m.preservacao', 'm.preservacaoTxt'], ['m.projeto', 'm.projetoTxt'],
+] as const;
+---
+<section aria-labelledby={heading ? 'pilares' : undefined}>
+  {heading && <h2 id="pilares" class="mb-10 font-serif text-3xl md:text-4xl">{t('m.title')}</h2>}
+  <ol class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    {P.map(([k, txt], i) => (
+      <li class="bg-bg p-6 tt">
+        <span class="font-serif text-5xl text-accent">{['I', 'II', 'III', 'IV'][i]}</span>
+        <h3 class="mt-4 font-serif text-2xl">{t(k)}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{t(txt)}</p>
+      </li>
+    ))}
+  </ol>
+  <blockquote class="mx-auto mt-16 max-w-3xl text-center">
+    <p class="font-serif text-3xl italic leading-snug md:text-4xl">“{t('m.quote')}”</p>
+    <footer class="mt-4 text-sm text-muted">— {t('m.quoteBy')}</footer>
+  </blockquote>
+</section>

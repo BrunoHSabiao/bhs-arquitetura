@@ -1,0 +1,10 @@
+<svg viewBox="0 0 200 400" fill="none" stroke="currentColor" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg" role="img"><title>Ordem jônica</title>
+<path d="M30 30h140v14H30zM36 44h128v30H36zM34 74h132v6H34zM36 80h128v6H36z"/>
+<path d="M56 90h88v6H56z"/>
+<path d="M56 96c-14 0-20 8-20 16s6 14 14 14 12-6 12-12-4-8-8-8-6 3-6 6"/>
+<path d="M144 96c14 0 20 8 20 16s-6 14-14 14-12-6-12-12 4-8 8-8 6 3 6 6"/>
+<path d="M62 106h76M66 118h68"/>
+<path d="M70 124c-2 80-4 160-5 240M130 124c2 80 4 160 5 240"/>
+<g stroke-width=".6"><path d="M82 126v238M92 126v238M100 126v238M108 126v238M118 126v238"/></g>
+<path d="M60 364h80M56 370c0-4 88-4 88 0M52 376h96v8H52z"/><path d="M42 384h116"/>
+</svg>

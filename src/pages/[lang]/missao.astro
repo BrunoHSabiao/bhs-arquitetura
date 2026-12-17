@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Pillars from '../../components/Pillars.astro';
+import { LANGS, useT, type Lang } from '../../i18n/ui';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+<Layout lang={lang} title={t('m.title')}>
+  <div class="mx-auto max-w-[1600px] px-4 py-16 md:px-8">
+    <h1 class="mb-6 font-serif text-5xl md:text-7xl">{t('m.title')}</h1>
+    <p class="mb-16 max-w-3xl font-serif text-2xl leading-snug text-muted">{t('home.manifesto')}</p>
+    <Pillars lang={lang} heading={false} />
+  </div>
+</Layout>

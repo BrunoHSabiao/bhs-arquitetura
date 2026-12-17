@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Arcos ogivais e cúpula [EXEMPLO]",
+    "en": "Pointed arches and dome [EXEMPLO]"
+  },
+  "imagem": "taj-mahal",
+  "elemento": {
+    "pt": "Arco",
+    "en": "Arch"
+  },
+  "material": {
+    "pt": "Mármore",
+    "en": "Marble"
+  },
+  "periodo": {
+    "pt": "Moderno (séc. XVII)",
+    "en": "Early modern (17th c.)"
+  },
+  "estilo": {
+    "pt": "Mogol",
+    "en": "Mughal"
+  },
+  "tecnica": {
+    "pt": "Incrustação",
+    "en": "Inlay"
+  },
+  "local": "Agra, Índia",
+  "ano": "1632–1653",
+  "autor": "Ustad Ahmad Lahauri (atrib.)",
+  "fonte": "Unsplash (photo-1564507592333)"
+}

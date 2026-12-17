@@ -1,0 +1,31 @@
+{
+  "titulo": {
+    "pt": "Escadaria caiada [EXEMPLO]",
+    "en": "Whitewashed stair [EXEMPLO]"
+  },
+  "imagem": "santorini",
+  "elemento": {
+    "pt": "Escada",
+    "en": "Stair"
+  },
+  "material": {
+    "pt": "Cal",
+    "en": "Lime"
+  },
+  "periodo": {
+    "pt": "Vernacular",
+    "en": "Vernacular"
+  },
+  "estilo": {
+    "pt": "Cicládico",
+    "en": "Cycladic"
+  },
+  "tecnica": {
+    "pt": "Caiação",
+    "en": "Limewashing"
+  },
+  "local": "Santorini, Grécia",
+  "ano": "s.d.",
+  "autor": "Vernacular",
+  "fonte": "Unsplash (photo-1533105079780)"
+}

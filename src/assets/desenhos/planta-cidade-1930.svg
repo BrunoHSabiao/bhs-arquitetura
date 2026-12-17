@@ -1,0 +1,9 @@
+<svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1" xmlns="http://www.w3.org/2000/svg" role="img"><title>Planta da cidade (exemplo)</title>
+<rect x="10" y="10" width="380" height="280" stroke-width="2"/>
+<rect x="16" y="16" width="368" height="268"/>
+<g><path d="M40 50h320M40 90h320M40 130h320M40 170h320M40 210h320M40 250h320M40 50v200M93 50v200M146 50v200M199 50v200M252 50v200M305 50v200M358 50v200"/></g>
+<rect x="146" y="130" width="53" height="40" stroke-width="2.4"/>
+<path d="M40 240c60-20 120 10 180-10s100-10 140 0" stroke-dasharray="6 3" stroke-width="1.6"/>
+<g font-family="EB Garamond, serif" font-size="13" fill="currentColor" stroke="none"><text x="120" y="36" font-style="italic">Planta da Villa de Mirassol</text><text x="150" y="155" font-size="9">Matriz</text><text x="260" y="276" font-size="9">Escala 1:5000 — [EXEMPLO]</text></g>
+<path d="M360 30l0 20M354 40l6-10 6 10"/>
+</svg>
